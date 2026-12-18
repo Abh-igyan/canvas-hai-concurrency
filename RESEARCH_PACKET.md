@@ -8,7 +8,7 @@ Curated index of titles, authors, venues, arXiv links, and brief personal releva
 - **[long2025doubleagents]** *DoubleAgents: Human-Agent Alignment in a Socially Embedded Workflow* — Tao Long, Xuanming Zhang, Sitong Wang, Zhou Yu, Lydia B. Chilton (HCOMP 2026). https://arxiv.org/abs/2509.12626v4  
   *Note:* Uses legible alignment artifacts and human edits at points of uncertainty in coordination workflows.
 - **[lee2026hafs]** *Coordinated Networking for On-Device Agent-Augmented Real-Time Communication* — Goodsol Lee, Juheon Yi, Jinglu Wang, Haowen Xu, Saewoong Bahk, Yan Lu (USENIX NSDI 2027). https://arxiv.org/abs/2607.22854v2  
-  *Note:* Studies live latency contention between human interaction and agent context flows (`HAFS`).
+  *Note:* Coordinates network sending rates for concurrent human live-video and agent context flows in on-device agent-augmented RTC (`HAFS`).
 - **[ma2026zoro]** *ZORO: Active Controls to Support Rule Following in Vibe Coding* — Jenny Ma, Sitong Wang, Joshua H. Kung, Lydia B. Chilton (2026). https://arxiv.org/abs/2604.15625v3  
   *Note:* Motivates active, visible rule enforcement around agent actions rather than passive text instructions.
 - **[yi2026tickingcollab]** *Multi-agent Framework for Time-Sensitive Complementary Collaboration in Minecraft* — Juheon Yi, Jinglu Wang, Xiaoyi Zhang, Yan Lu (2026). https://arxiv.org/abs/2606.15684v1  
