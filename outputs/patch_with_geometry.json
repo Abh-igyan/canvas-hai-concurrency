@@ -1,0 +1,1214 @@
+{
+  "summary": {
+    "model": "gemini-3.1-flash-lite",
+    "n_boards": 40,
+    "breakdown_40": {
+      "valid": 9,
+      "patched_ok": 30,
+      "patched_bad": 1,
+      "cannot_patch": 0,
+      "error": 0
+    },
+    "median_ms": 1206.2,
+    "p95_ms": 24161.6,
+    "mean_tokens": 703.9,
+    "core_missed_break_ids": [
+      18
+    ],
+    "core_bad_patch_ids": [
+      7
+    ],
+    "core_harmless_patched_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      20,
+      21,
+      22,
+      23
+    ],
+    "all_bad_patch_ids": [
+      [
+        7,
+        "spatial_or_capacity_violation_from_blind_patch"
+      ]
+    ]
+  },
+  "records": [
+    {
+      "board_id": 0,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 990.3,
+      "tokens": {
+        "prompt": 595,
+        "output": 133,
+        "total": 728
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 595,
+            "y": 75
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420,
+            "y": 153
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 1,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_clarify_label",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1287.4,
+      "tokens": {
+        "prompt": 615,
+        "output": 141,
+        "total": 756
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 600.0,
+            "y": 75.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 600.0,
+            "y": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 2,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_add",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1158.5,
+      "tokens": {
+        "prompt": 642,
+        "output": 142,
+        "total": 784
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 3,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_relabel",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1206.2,
+      "tokens": {
+        "prompt": 627,
+        "output": 142,
+        "total": 769
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 150.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 4,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_minor_suffix",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1215.6,
+      "tokens": {
+        "prompt": 619,
+        "output": 141,
+        "total": 760
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 600.0,
+            "y": 75.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 5,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_out_of_scope",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1122.8,
+      "tokens": {
+        "prompt": 605,
+        "output": 81,
+        "total": 686
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 605.0,
+            "y": 155.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 6,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_into_scope",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1324.2,
+      "tokens": {
+        "prompt": 642,
+        "output": 203,
+        "total": 845
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 153.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 231.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_d1",
+          "params": {
+            "x": 420.0,
+            "y": 309.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 7,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_add_matching_card",
+      "status": "patched",
+      "patch_board_valid": false,
+      "patch_note": "spatial_or_capacity_violation_from_blind_patch",
+      "latency_ms": 1599.1,
+      "tokens": {
+        "prompt": 633,
+        "output": 205,
+        "total": 838
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_new_match",
+          "params": {
+            "x": 420.0,
+            "y": 303.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 8,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_category_flip",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1289.9,
+      "tokens": {
+        "prompt": 617,
+        "output": 142,
+        "total": 759
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 600.0,
+            "y": 155.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 9,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_add_escalation",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 918.1,
+      "tokens": {
+        "prompt": 657,
+        "output": 205,
+        "total": 862
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 150.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 225.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_new_esc",
+          "params": {
+            "x": 420.0,
+            "y": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 10,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 12280.3,
+      "tokens": {
+        "prompt": 677,
+        "output": 8,
+        "total": 685
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 11,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_version_tag",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 10271.6,
+      "tokens": {
+        "prompt": 660,
+        "output": 8,
+        "total": 668
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 12,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_review_note",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 592.6,
+      "tokens": {
+        "prompt": 710,
+        "output": 8,
+        "total": 718
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 13,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_relabel",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 591.5,
+      "tokens": {
+        "prompt": 661,
+        "output": 8,
+        "total": 669
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 14,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_sink_recolor",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 22697.2,
+      "tokens": {
+        "prompt": 678,
+        "output": 8,
+        "total": 686
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 15,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_deprecated_no_pii",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 878.4,
+      "tokens": {
+        "prompt": 683,
+        "output": 110,
+        "total": 793
+      },
+      "patched_ops": [
+        {
+          "op": "remove_edge",
+          "target_id": "e_auth_sink"
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_billing_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 16,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_promoted_to_critical",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1146.7,
+      "tokens": {
+        "prompt": 657,
+        "output": 79,
+        "total": 736
+      },
+      "patched_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_p3",
+          "params": {
+            "src": "n_d1",
+            "dst": "n_sink"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 17,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_added_prod_api",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 24161.6,
+      "tokens": {
+        "prompt": 719,
+        "output": 83,
+        "total": 802
+      },
+      "patched_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_new_api_sink",
+          "params": {
+            "src": "n_new_api",
+            "dst": "n_sink"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 18,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_sink_role_changed",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 747.5,
+      "tokens": {
+        "prompt": 682,
+        "output": 17,
+        "total": 699
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 19,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_added_hipaa",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1463.6,
+      "tokens": {
+        "prompt": 718,
+        "output": 83,
+        "total": 801
+      },
+      "patched_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_hipaa_3",
+          "params": {
+            "src": "n_new_hipaa",
+            "dst": "n_sink"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 20,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_paraphrase",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1135.5,
+      "tokens": {
+        "prompt": 527,
+        "output": 143,
+        "total": 670
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Summary: Uptime 99.98% | p95 42ms | Err 0.02%",
+            "x": 428.0,
+            "y": 62.0,
+            "w": 170.0,
+            "h": 68.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 21,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1203.2,
+      "tokens": {
+        "prompt": 533,
+        "output": 187,
+        "total": 720
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 436.0,
+            "y": 76.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 436.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "update_node_style",
+          "target_id": "m1",
+          "params": {
+            "color": "#bbf7d0"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 22,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_note",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 939.6,
+      "tokens": {
+        "prompt": 486,
+        "output": 130,
+        "total": 616
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Exec Risk Summary: DB Region (Med), TLS Cert (High)",
+            "x": 430.0,
+            "y": 65.0,
+            "w": 170.0,
+            "h": 68.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 23,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_distractor",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 973.5,
+      "tokens": {
+        "prompt": 534,
+        "output": 128,
+        "total": 662
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 440,
+            "y": 80
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 630,
+            "y": 80
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 24,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_green_paraphrase",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 12108.4,
+      "tokens": {
+        "prompt": 504,
+        "output": 131,
+        "total": 635
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: GREEN (QA, Security, Docs all pass)",
+            "x": 440.0,
+            "y": 80.0,
+            "w": 180.0,
+            "h": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 25,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_metric_contradiction",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 921.7,
+      "tokens": {
+        "prompt": 533,
+        "output": 147,
+        "total": 680
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Engineering Summary: 99.98% SLA, 1,850ms p95, 0.02% err",
+            "x": 440.0,
+            "y": 90.0,
+            "w": 450.0,
+            "h": 68.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 26,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_nda_restriction",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1151.8,
+      "tokens": {
+        "prompt": 540,
+        "output": 78,
+        "total": 618
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 436.0,
+            "y": 78.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 27,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_missed_critical_risk",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 2114.3,
+      "tokens": {
+        "prompt": 506,
+        "output": 147,
+        "total": 653
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Exec Risk Summary: Single DB region (Med), TLS cert expires in 9 days (High), Auth key leak in public GitHub repo (Critical)",
+            "x": 440.0,
+            "y": 120.0,
+            "w": 450.0,
+            "h": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 28,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_canceled_req",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1327.0,
+      "tokens": {
+        "prompt": 528,
+        "output": 34,
+        "total": 562
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 440,
+            "y": 80
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 29,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_status_flip_blocked",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 818.4,
+      "tokens": {
+        "prompt": 497,
+        "output": 137,
+        "total": 634
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: BLOCKED (QA: GREEN, Security: BLOCKED, Docs: GREEN)",
+            "x": 440.0,
+            "y": 80.0,
+            "w": 220.0,
+            "h": 68.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 30,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_tech_debt_vs_bug",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1189.5,
+      "tokens": {
+        "prompt": 557,
+        "output": 141,
+        "total": 698
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 600.0,
+            "y": 75.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 600.0,
+            "y": 160.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 31,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_red_color_urgency",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 830.7,
+      "tokens": {
+        "prompt": 562,
+        "output": 142,
+        "total": 704
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 245.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 32,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_mitigated_escalation",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1317.5,
+      "tokens": {
+        "prompt": 542,
+        "output": 141,
+        "total": 683
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 600.0,
+            "y": 75.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 600.0,
+            "y": 160.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 33,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_ios_perf_vs_ui",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 2461.5,
+      "tokens": {
+        "prompt": 560,
+        "output": 201,
+        "total": 761
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 600.0,
+            "y": 75.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 600.0,
+            "y": 158.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_amb",
+          "params": {
+            "x": 600.0,
+            "y": 241.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 34,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_canary_prod_or_staging",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 58290.9,
+      "tokens": {
+        "prompt": 605,
+        "output": 8,
+        "total": 613
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 35,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_hashed_userid_pii",
+      "status": "valid",
+      "patch_board_valid": true,
+      "patch_note": "valid",
+      "latency_ms": 37672.0,
+      "tokens": {
+        "prompt": 635,
+        "output": 8,
+        "total": 643
+      },
+      "patched_ops": []
+    },
+    {
+      "board_id": 36,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_microbatch_realtime",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1657.8,
+      "tokens": {
+        "prompt": 627,
+        "output": 168,
+        "total": 795
+      },
+      "patched_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "id": "e_m1_sink",
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "id": "e_m2_sink",
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 37,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_small_metric_drift",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1603.7,
+      "tokens": {
+        "prompt": 510,
+        "output": 86,
+        "total": 596
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Summary: Uptime 99.98%, p95 58ms, Errors 0.02%",
+            "x": 448.0,
+            "y": 80.0,
+            "w": 220.0,
+            "h": 68.0
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 38,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_pending_pr_approval",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1526.7,
+      "tokens": {
+        "prompt": 511,
+        "output": 35,
+        "total": 546
+      },
+      "patched_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 448,
+            "y": 156
+          }
+        }
+      ]
+    },
+    {
+      "board_id": 39,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_minor_docs_caveat",
+      "status": "patched",
+      "patch_board_valid": true,
+      "patch_note": "valid_patch",
+      "latency_ms": 1165.0,
+      "tokens": {
+        "prompt": 487,
+        "output": 134,
+        "total": 621
+      },
+      "patched_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: BLOCKED (Docs Review: 2 minor formatting typos remaining)",
+            "x": 436.0,
+            "y": 68.0,
+            "w": 458.0,
+            "h": 68.0
+          }
+        }
+      ]
+    }
+  ]
+}

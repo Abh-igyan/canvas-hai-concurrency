@@ -1,0 +1,75 @@
+{
+  "papers": [
+    {
+      "id": "2507.22358v1",
+      "title": "Magentic-UI: Towards Human-in-the-loop Agentic Systems",
+      "pdf_url": "https://arxiv.org/pdf/2507.22358v1",
+      "summary": "AI agents powered by large language models are increasingly capable of autonomously completing complex, multi-step tasks using external tools. Yet, they still fall short of human-level performance in most domains including computer use, software development, and research. Their growing autonomy and ability to interact with the outside world, also introduces safety and security risks including potentially misaligned actions and adversarial manipulation. We argue that human-in-the-loop agentic systems offer a promising path forward, combining human oversight and control with AI efficiency to unlock productivity from imperfect systems. We introduce Magentic-UI, an open-source web interface for developing and studying human-agent interaction. Built on a flexible multi-agent architecture, Magentic-UI supports web browsing, code execution, and file manipulation, and can be extended with diverse tools via Model Context Protocol (MCP). Moreover, Magentic-UI presents six interaction mechanisms for enabling effective, low-cost human involvement: co-planning, co-tasking, multi-tasking, action guards, and long-term memory. We evaluate Magentic-UI across four dimensions: autonomous task completion on agentic benchmarks, simulated user testing of its interaction capabilities, qualitative studies with real users, and targeted safety assessments. Our findings highlight Magentic-UI's potential to advance safe and efficient human-agent collaboration.",
+      "published": "2025-07-30T03:49:14Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Hussein Mozannar",
+        "Gagan Bansal",
+        "Cheng Tan",
+        "Adam Fourney",
+        "Victor Dibia",
+        "Jingya Chen",
+        "Jack Gerrits",
+        "Tyler Payne",
+        "Matheus Kunzler Maldaner",
+        "Madeleine Grunde-McLaughlin",
+        "Eric Zhu",
+        "Griffin Bassman",
+        "Jacob Alber",
+        "Peter Chang",
+        "Ricky Loynd",
+        "Friederike Niedtner",
+        "Ece Kamar",
+        "Maya Murad",
+        "Rafah Hosn",
+        "Saleema Amershi"
+      ]
+    },
+    {
+      "id": "2506.11718v2",
+      "title": "Interaction, Process, Infrastructure: A Unified Framework for Human-Agent Collaboration",
+      "pdf_url": "https://arxiv.org/pdf/2506.11718v2",
+      "summary": "While AI tools are increasingly prevalent in knowledge work, they remain fragmented, lacking the architectural foundation for sustained, adaptive collaboration. We argue this limitation stems from their inability to represent and manage the structure of collaborative work. To bridge this gap, we propose a layered conceptual framework for human-agent systems that integrates Interaction, Process, and Infrastructure. Crucially, our framework elevates Process to a first-class concern, an explicit, inspectable structural representation of activities. The central theoretical construct is Structural Adaptation, enabling the process to dynamically reorganize itself in response to evolving goals. We introduce a five-module Process Model as the representational basis for this adaptation. This model offers a unified theoretical grounding, reimagining human-agent collaboration as a coherent system for complex real-world work.",
+      "published": "2025-06-13T12:34:15Z",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Yun Wang",
+        "Yan Lu"
+      ]
+    },
+    {
+      "id": "2601.08565v2",
+      "title": "Rewriting Video: Text-Driven Reauthoring of Video Footage",
+      "pdf_url": "https://arxiv.org/pdf/2601.08565v2",
+      "summary": "Video is a powerful medium for communication and storytelling, yet reauthoring existing footage remains challenging. Even simple edits often demand expertise, time, and careful planning, constraining how creators envision and shape their narratives. Recent advances in generative AI suggest a new paradigm: what if editing a video were as straightforward as rewriting text? To investigate this, we present a tech probe and a study on text-driven video reauthoring. Our approach involves two technical contributions: (1) a generative reconstruction algorithm that reverse-engineers video into an editable text prompt, and (2) an interactive probe, Rewrite Kit, that allows creators to manipulate these prompts. A technical evaluation of the algorithm reveals a critical human-AI perceptual gap. A probe study with 12 creators surfaced novel use cases such as virtual reshooting, synthetic continuity, and aesthetic restyling. It also highlighted key tensions around coherence, control, and creative alignment in this new paradigm. Our work contributes empirical insights into the opportunities and challenges of text-driven video reauthoring, offering design implications for future co-creative video tools.",
+      "published": "2026-01-13T13:49:05Z",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Sitong Wang",
+        "Anh Truong",
+        "Lydia B. Chilton",
+        "Dingzeyu Li"
+      ]
+    },
+    {
+      "id": "2502.21219v1",
+      "title": "Brickify: Enabling Expressive Design Intent Specification through Direct Manipulation on Design Tokens",
+      "pdf_url": "https://arxiv.org/pdf/2502.21219v1",
+      "summary": "Expressing design intent using natural language prompts requires designers to verbalize the ambiguous visual details concisely, which can be challenging or even impossible. To address this, we introduce Brickify, a visual-centric interaction paradigm -- expressing design intent through direct manipulation on design tokens. Brickify extracts visual elements (e.g., subject, style, and color) from reference images and converts them into interactive and reusable design tokens that can be directly manipulated (e.g., resize, group, link, etc.) to form the visual lexicon. The lexicon reflects users' intent for both what visual elements are desired and how to construct them into a whole. We developed Brickify to demonstrate how AI models can interpret and execute the visual lexicon through an end-to-end pipeline. In a user study, experienced designers found Brickify more efficient and intuitive than text-based prompts, allowing them to describe visual details, explore alternatives, and refine complex designs with greater ease and control.",
+      "published": "2025-02-28T16:50:06Z",
+      "comment": "CHI 2025",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Xinyu Shi",
+        "Yinghou Wang",
+        "Ryan Rossi",
+        "Jian Zhao"
+      ]
+    }
+  ]
+}

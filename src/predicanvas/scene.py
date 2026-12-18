@@ -1,0 +1,623 @@
+"""Typed scene graph, spatial geometry, operations, and ROI serialization."""
+
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+NodeKind = Literal["card", "process", "decision", "group", "note"]
+RuleKind = Literal["LOCK_REGION", "MAX_CARDS", "NO_OVERLAP", "PRESERVE_EDGES"]
+OpKind = Literal[
+    "add_node",
+    "move_node",
+    "resize_node",
+    "recolor_node",
+    "relabel_node",
+    "delete_node",
+    "add_edge",
+    "delete_edge",
+    "add_zone",
+    "update_zone",
+]
+
+
+@dataclass
+class BBox:
+  """Axis-aligned 2D bounding box on the canvas."""
+
+  x: float
+  y: float
+  w: float
+  h: float
+
+  @property
+  def x2(self) -> float:
+    return self.x + self.w
+
+  @property
+  def y2(self) -> float:
+    return self.y + self.h
+
+  @property
+  def center(self) -> tuple[float, float]:
+    return (self.x + self.w / 2.0, self.y + self.h / 2.0)
+
+  def pad(self, margin: float) -> BBox:
+    return BBox(self.x - margin, self.y - margin, self.w + 2 * margin, self.h + 2 * margin)
+
+  def contains_point(self, px: float, py: float) -> bool:
+    return self.x <= px <= self.x2 and self.y <= py <= self.y2
+
+  def contains_box(
+      self,
+      inner: BBox,
+      pad_x: float = 8.0,
+      pad_top: float = 28.0,
+      pad_bottom: float = 8.0,
+  ) -> bool:
+    """Return True only when the entire inner box fits cleanly inside this box."""
+    return (
+        inner.x >= self.x + pad_x
+        and inner.x2 <= self.x2 - pad_x
+        and inner.y >= self.y + pad_top
+        and inner.y2 <= self.y2 - pad_bottom
+    )
+
+  def to_dict(self) -> dict[str, float]:
+    return {"x": self.x, "y": self.y, "w": self.w, "h": self.h}
+
+
+def rects_overlap(a: BBox, b: BBox, pad: float = 0.0) -> bool:
+  """Return True if two boxes overlap strictly (with optional padding)."""
+  return not (
+      a.x2 + pad <= b.x
+      or b.x2 + pad <= a.x
+      or a.y2 + pad <= b.y
+      or b.y2 + pad <= a.y
+  )
+
+
+def bbox_union(boxes: list[BBox]) -> BBox | None:
+  """Compute the tight bounding box enclosing all provided boxes."""
+  if not boxes:
+    return None
+  min_x = min(b.x for b in boxes)
+  min_y = min(b.y for b in boxes)
+  max_x = max(b.x2 for b in boxes)
+  max_y = max(b.y2 for b in boxes)
+  return BBox(min_x, min_y, max_x - min_x, max_y - min_y)
+
+
+@dataclass
+class CanvasNode:
+  """Addressable node on the 2D collaborative canvas."""
+
+  id: str
+  kind: NodeKind
+  label: str
+  x: float
+  y: float
+  w: float = 150.0
+  h: float = 76.0
+  color: str = "#e2e8f0"
+  group_id: str | None = None
+  version: int = 1
+  field_versions: dict[str, int] = field(
+      default_factory=lambda: {"geometry": 1, "color": 1, "label": 1, "group_id": 1}
+  )
+  last_actor: str = "human"
+  check_badge: str | None = None
+
+  @property
+  def bbox(self) -> BBox:
+    return BBox(self.x, self.y, self.w, self.h)
+
+  def bump(self, field_group: str, actor: str) -> None:
+    self.version += 1
+    self.field_versions[field_group] = self.field_versions.get(field_group, 1) + 1
+    self.last_actor = actor
+
+  def to_dict(self) -> dict[str, Any]:
+    return {
+        "id": self.id,
+        "kind": self.kind,
+        "label": self.label,
+        "x": round(self.x, 1),
+        "y": round(self.y, 1),
+        "w": round(self.w, 1),
+        "h": round(self.h, 1),
+        "color": self.color,
+        "group_id": self.group_id,
+        "version": self.version,
+        "field_versions": dict(self.field_versions),
+        "last_actor": self.last_actor,
+        "check_badge": self.check_badge,
+    }
+
+
+@dataclass
+class CanvasEdge:
+  """Directed edge connecting two nodes."""
+
+  id: str
+  src: str
+  dst: str
+  label: str = ""
+  version: int = 1
+  last_actor: str = "human"
+
+  def to_dict(self) -> dict[str, Any]:
+    return {
+        "id": self.id,
+        "src": self.src,
+        "dst": self.dst,
+        "label": self.label,
+        "version": self.version,
+        "last_actor": self.last_actor,
+    }
+
+
+@dataclass
+class RuleZone:
+  """User-authored 2D spatial rule zone attached to the canvas."""
+
+  id: str
+  kind: RuleKind
+  label: str
+  x: float
+  y: float
+  w: float
+  h: float
+  max_cards: int | None = None
+  target_edge_ids: list[str] = field(default_factory=list)
+  active: bool = True
+  version: int = 1
+
+  @property
+  def bbox(self) -> BBox:
+    return BBox(self.x, self.y, self.w, self.h)
+
+  def to_dict(self) -> dict[str, Any]:
+    return {
+        "id": self.id,
+        "kind": self.kind,
+        "label": self.label,
+        "x": round(self.x, 1),
+        "y": round(self.y, 1),
+        "w": round(self.w, 1),
+        "h": round(self.h, 1),
+        "max_cards": self.max_cards,
+        "target_edge_ids": list(self.target_edge_ids),
+        "active": self.active,
+        "version": self.version,
+    }
+
+
+@dataclass
+class CanvasOp:
+  """Atomic canvas mutation generated by human or agent."""
+
+  op: OpKind
+  target_id: str
+  actor: str = "agent"
+  params: dict[str, Any] = field(default_factory=dict)
+
+  def to_dict(self) -> dict[str, Any]:
+    return {
+        "op": self.op,
+        "target_id": self.target_id,
+        "actor": self.actor,
+        "params": dict(self.params),
+    }
+
+
+@dataclass
+class CanvasState:
+  """Mutable typed scene graph representing the collaborative canvas."""
+
+  nodes: dict[str, CanvasNode] = field(default_factory=dict)
+  edges: dict[str, CanvasEdge] = field(default_factory=dict)
+  zones: dict[str, RuleZone] = field(default_factory=dict)
+  global_version: int = 1
+  edit_log: list[dict[str, Any]] = field(default_factory=list)
+
+  def clone(self) -> CanvasState:
+    return copy.deepcopy(self)
+
+  def nodes_in_zone(self, zone: RuleZone) -> list[CanvasNode]:
+    """Return nodes whose centers lie inside the given RuleZone."""
+    res = []
+    zb = zone.bbox
+    for node in self.nodes.values():
+      cx, cy = node.bbox.center
+      if zb.contains_point(cx, cy):
+        res.append(node)
+    return res
+
+  def zones_for_node(self, node_id: str) -> list[RuleZone]:
+    """Return active RuleZones containing the node center."""
+    node = self.nodes.get(node_id)
+    if not node:
+      return []
+    cx, cy = node.bbox.center
+    return [
+        z for z in self.zones.values() if z.active and z.bbox.contains_point(cx, cy)
+    ]
+
+  def zones_overlapping_box(self, box: BBox) -> list[RuleZone]:
+    return [z for z in self.zones.values() if z.active and rects_overlap(z.bbox, box)]
+
+  def incident_edges(self, node_id: str) -> list[CanvasEdge]:
+    return [
+        e for e in self.edges.values() if e.src == node_id or e.dst == node_id
+    ]
+
+  def apply_op(self, op: CanvasOp) -> bool:
+    """Apply an atomic operation to the scene graph and advance versions."""
+    applied = False
+    p = op.params
+    if op.op == "add_node":
+      node = CanvasNode(
+          id=op.target_id,
+          kind=p.get("kind", "card"),
+          label=p.get("label", op.target_id),
+          x=float(p["x"]),
+          y=float(p["y"]),
+          w=float(p.get("w", 150.0)),
+          h=float(p.get("h", 76.0)),
+          color=p.get("color", "#e2e8f0"),
+          group_id=p.get("group_id"),
+          last_actor=op.actor,
+          check_badge=p.get("check_badge"),
+      )
+      self.nodes[node.id] = node
+      applied = True
+    elif op.op == "move_node" and op.target_id in self.nodes:
+      n = self.nodes[op.target_id]
+      n.x = float(p["x"])
+      n.y = float(p["y"])
+      if "group_id" in p:
+        n.group_id = p["group_id"]
+        n.bump("group_id", op.actor)
+      if "check_badge" in p:
+        n.check_badge = p["check_badge"]
+      n.bump("geometry", op.actor)
+      applied = True
+    elif op.op == "resize_node" and op.target_id in self.nodes:
+      n = self.nodes[op.target_id]
+      n.w = float(p["w"])
+      n.h = float(p["h"])
+      n.bump("geometry", op.actor)
+      applied = True
+    elif op.op == "recolor_node" and op.target_id in self.nodes:
+      n = self.nodes[op.target_id]
+      n.color = p["color"]
+      n.bump("color", op.actor)
+      applied = True
+    elif op.op == "relabel_node" and op.target_id in self.nodes:
+      n = self.nodes[op.target_id]
+      n.label = p["label"]
+      n.bump("label", op.actor)
+      applied = True
+    elif op.op == "delete_node" and op.target_id in self.nodes:
+      del self.nodes[op.target_id]
+      dead_edges = [
+          eid
+          for eid, e in self.edges.items()
+          if e.src == op.target_id or e.dst == op.target_id
+      ]
+      for eid in dead_edges:
+        del self.edges[eid]
+      applied = True
+    elif op.op == "add_edge":
+      src, dst = p["src"], p["dst"]
+      if src in self.nodes and dst in self.nodes:
+        self.edges[op.target_id] = CanvasEdge(
+            id=op.target_id,
+            src=src,
+            dst=dst,
+            label=p.get("label", ""),
+            last_actor=op.actor,
+        )
+        applied = True
+    elif op.op == "delete_edge" and op.target_id in self.edges:
+      del self.edges[op.target_id]
+      applied = True
+    elif op.op == "add_zone":
+      self.zones[op.target_id] = RuleZone(
+          id=op.target_id,
+          kind=p["kind"],
+          label=p.get("label", p["kind"]),
+          x=float(p["x"]),
+          y=float(p["y"]),
+          w=float(p["w"]),
+          h=float(p["h"]),
+          max_cards=p.get("max_cards"),
+          target_edge_ids=list(p.get("target_edge_ids", [])),
+          active=bool(p.get("active", True)),
+      )
+      applied = True
+    elif op.op == "update_zone" and op.target_id in self.zones:
+      z = self.zones[op.target_id]
+      for k in ("x", "y", "w", "h", "max_cards", "active", "label"):
+        if k in p:
+          setattr(z, k, p[k])
+      z.version += 1
+      applied = True
+
+    if applied:
+      self.global_version += 1
+      self.edit_log.append({
+          "global_version": self.global_version,
+          "op": op.op,
+          "target_id": op.target_id,
+          "actor": op.actor,
+      })
+    return applied
+
+  def to_dict(self) -> dict[str, Any]:
+    return {
+        "global_version": self.global_version,
+        "nodes": {nid: n.to_dict() for nid, n in self.nodes.items()},
+        "edges": {eid: e.to_dict() for eid, e in self.edges.items()},
+        "zones": {zid: z.to_dict() for zid, z in self.zones.items()},
+    }
+
+
+def expand_graph_read_set(
+    state: CanvasState,
+    seed_node_ids: list[str],
+    candidate_boxes: list[BBox] | None = None,
+    hops: int = 1,
+) -> dict[str, Any]:
+  """Expand a spatial read-set along edges, groups, and enclosing/overlapping rule zones.
+
+  Prevents ROI crops from missing non-local graph or rule dependencies.
+  """
+  node_ids: set[str] = {nid for nid in seed_node_ids if nid in state.nodes}
+  edge_ids: set[str] = set()
+  zone_ids: set[str] = set()
+  core_node_ids: set[str] = set()
+
+  frontier = set(node_ids)
+  for _ in range(hops):
+    next_frontier: set[str] = set()
+    for nid in frontier:
+      core_node_ids.add(nid)
+      for edge in state.incident_edges(nid):
+        edge_ids.add(edge.id)
+        for peer in (edge.src, edge.dst):
+          if peer not in node_ids and peer in state.nodes:
+            node_ids.add(peer)
+            next_frontier.add(peer)
+      node = state.nodes.get(nid)
+      if node and node.group_id:
+        for peer_id, peer in state.nodes.items():
+          if peer.group_id == node.group_id and peer_id not in node_ids:
+            node_ids.add(peer_id)
+            next_frontier.add(peer_id)
+    frontier = next_frontier
+
+  # Add intersecting rule zones and nodes inside those zones
+  boxes_to_check: list[BBox] = list(candidate_boxes or [])
+  for nid in list(node_ids):
+    boxes_to_check.append(state.nodes[nid].bbox)
+  for box in boxes_to_check:
+    for z in state.zones_overlapping_box(box):
+      zone_ids.add(z.id)
+      for zn in state.nodes_in_zone(z):
+        node_ids.add(zn.id)
+
+  return {
+      "node_ids": sorted(node_ids),
+      "core_node_ids": sorted(core_node_ids),
+      "edge_ids": sorted(edge_ids),
+      "zone_ids": sorted(zone_ids),
+      "node_versions": {
+          nid: state.nodes[nid].version for nid in node_ids if nid in state.nodes
+      },
+      "field_versions": {
+          nid: dict(state.nodes[nid].field_versions)
+          for nid in node_ids
+          if nid in state.nodes
+      },
+      "edge_versions": {
+          eid: state.edges[eid].version for eid in edge_ids if eid in state.edges
+      },
+      "zone_versions": {
+          zid: state.zones[zid].version for zid in zone_ids if zid in state.zones
+      },
+  }
+
+
+def serialize_full_scene(state: CanvasState) -> bytes:
+  """Serialize complete scene graph (naive baseline context payload)."""
+  import json
+
+  return json.dumps(state.to_dict(), separators=(",", ":")).encode("utf-8")
+
+
+def serialize_roi_graph(
+    state: CanvasState,
+    seed_node_ids: list[str],
+    candidate_boxes: list[BBox] | None = None,
+    hops: int = 1,
+) -> bytes:
+  """Serialize only the graph-expanded ROI slice needed by the planner."""
+  import json
+
+  rs = expand_graph_read_set(state, seed_node_ids, candidate_boxes=candidate_boxes, hops=hops)
+  payload = {
+      "global_version": state.global_version,
+      "nodes": {nid: state.nodes[nid].to_dict() for nid in rs["node_ids"]},
+      "edges": {eid: state.edges[eid].to_dict() for eid in rs["edge_ids"]},
+      "zones": {zid: state.zones[zid].to_dict() for zid in rs["zone_ids"]},
+  }
+  return json.dumps(payload, separators=(",", ":")).encode("utf-8")
+
+
+@dataclass
+class ReadLog:
+  """Fine-grained dynamic access trace recorded while a planner executes."""
+
+  node_exists_checked: set[str] = field(default_factory=set)
+  node_fields_read: dict[str, set[str]] = field(default_factory=dict)
+  edges_read: dict[str, int] = field(default_factory=dict)
+  incoming_edge_queries: dict[str, list[str]] = field(default_factory=dict)
+  outgoing_edge_queries: dict[str, list[str]] = field(default_factory=dict)
+  incident_edge_queries: dict[str, list[str]] = field(default_factory=dict)
+  zone_membership_queries: dict[str, list[str]] = field(default_factory=dict)
+  zone_configs_read: dict[str, int] = field(default_factory=dict)
+  lock_zones_scanned: bool = False
+
+  def accessed_node_ids(self) -> list[str]:
+    ids = set(self.node_exists_checked) | set(self.node_fields_read.keys())
+    return sorted(ids)
+
+
+class TrackedCanvasView:
+  """Instrumented read-only wrapper that logs every node, field, edge, and zone accessed."""
+
+  def __init__(self, state: CanvasState) -> None:
+    self._state = state
+    self.log = ReadLog()
+
+  @property
+  def global_version(self) -> int:
+    return self._state.global_version
+
+  def has_node(self, node_id: str) -> bool:
+    self.log.node_exists_checked.add(node_id)
+    return node_id in self._state.nodes
+
+  def read_bbox(self, node_id: str) -> BBox | None:
+    """Read node geometry (x, y, w, h), recording a 'geometry' field dependency."""
+    self.log.node_exists_checked.add(node_id)
+    n = self._state.nodes.get(node_id)
+    if n is None:
+      return None
+    self.log.node_fields_read.setdefault(node_id, set()).add("geometry")
+    return n.bbox
+
+  def read_field(self, node_id: str, field_name: str) -> Any:
+    """Read a specific node field (geometry, color, label, group_id) and log only that field."""
+    self.log.node_exists_checked.add(node_id)
+    n = self._state.nodes.get(node_id)
+    if n is None:
+      return None
+    self.log.node_fields_read.setdefault(node_id, set()).add(field_name)
+    if field_name == "geometry":
+      return n.bbox
+    return getattr(n, field_name, None)
+
+  def read_node_kind(self, node_id: str) -> NodeKind | None:
+    self.log.node_exists_checked.add(node_id)
+    n = self._state.nodes.get(node_id)
+    return n.kind if n else None
+
+  def all_node_ids(self) -> list[str]:
+    return list(self._state.nodes.keys())
+
+  def read_incoming_edges(self, node_id: str) -> list[CanvasEdge]:
+    """Query incoming edges to node_id (tracks deletions + phantom additions into node_id)."""
+    self.log.node_exists_checked.add(node_id)
+    inc = sorted(
+        (e for e in self._state.edges.values() if e.dst == node_id),
+        key=lambda e: e.id,
+    )
+    self.log.incoming_edge_queries[node_id] = [e.id for e in inc]
+    for e in inc:
+      self.log.edges_read[e.id] = e.version
+      self.log.node_exists_checked.add(e.src)
+    return inc
+
+  def read_outgoing_edges(self, node_id: str) -> list[CanvasEdge]:
+    """Query outgoing edges from node_id."""
+    self.log.node_exists_checked.add(node_id)
+    out = sorted(
+        (e for e in self._state.edges.values() if e.src == node_id),
+        key=lambda e: e.id,
+    )
+    self.log.outgoing_edge_queries[node_id] = [e.id for e in out]
+    for e in out:
+      self.log.edges_read[e.id] = e.version
+      self.log.node_exists_checked.add(e.dst)
+    return out
+
+  def read_incident_edges(self, node_id: str) -> list[CanvasEdge]:
+    """Query all incident edges on node_id."""
+    self.log.node_exists_checked.add(node_id)
+    inc = sorted(self._state.incident_edges(node_id), key=lambda e: e.id)
+    self.log.incident_edge_queries[node_id] = [e.id for e in inc]
+    for e in inc:
+      self.log.edges_read[e.id] = e.version
+    return inc
+
+  def read_zone(self, zone_id: str) -> RuleZone | None:
+    z = self._state.zones.get(zone_id)
+    if z is not None:
+      self.log.zone_configs_read[zone_id] = z.version
+    return z
+
+  def read_zones_of_kind(self, kind: RuleKind) -> list[RuleZone]:
+    res = [z for z in self._state.zones.values() if z.active and z.kind == kind]
+    for z in res:
+      self.log.zone_configs_read[z.id] = z.version
+    if kind == "LOCK_REGION":
+      self.log.lock_zones_scanned = True
+    return res
+
+  def read_nodes_in_zone(self, zone_id: str) -> list[CanvasNode]:
+    z = self.read_zone(zone_id)
+    if z is None:
+      return []
+    members = self._state.nodes_in_zone(z)
+    self.log.zone_membership_queries[zone_id] = sorted(m.id for m in members)
+    return members
+
+  def to_read_set_dict(self) -> dict[str, Any]:
+    """Export tracked access sets alongside snapshot versions."""
+    node_ids = self.log.accessed_node_ids()
+    edge_ids = sorted(self.log.edges_read.keys())
+    zone_ids = sorted(self.log.zone_configs_read.keys())
+    return {
+        "tracking_mode": "dynamic_read_log",
+        "node_ids": node_ids,
+        "edge_ids": edge_ids,
+        "zone_ids": zone_ids,
+        "node_fields_read": {
+            nid: sorted(fields) for nid, fields in self.log.node_fields_read.items()
+        },
+        "incoming_edge_queries": dict(self.log.incoming_edge_queries),
+        "outgoing_edge_queries": dict(self.log.outgoing_edge_queries),
+        "incident_edge_queries": dict(self.log.incident_edge_queries),
+        "node_versions": {
+            nid: self._state.nodes[nid].version
+            for nid in node_ids
+            if nid in self._state.nodes
+        },
+        "field_versions": {
+            nid: dict(self._state.nodes[nid].field_versions)
+            for nid in node_ids
+            if nid in self._state.nodes
+        },
+        "edge_versions": dict(self.log.edges_read),
+        "zone_versions": dict(self.log.zone_configs_read),
+    }
+
+
+def serialize_read_log_roi(state: CanvasState, read_log: ReadLog) -> bytes:
+  """Serialize ONLY the exact nodes, edges, and zones accessed in read_log."""
+  import json
+
+  nids = [nid for nid in read_log.accessed_node_ids() if nid in state.nodes]
+  eids = [eid for eid in sorted(read_log.edges_read.keys()) if eid in state.edges]
+  zids = [zid for zid in sorted(read_log.zone_configs_read.keys()) if zid in state.zones]
+  payload = {
+      "global_version": state.global_version,
+      "nodes": {nid: state.nodes[nid].to_dict() for nid in nids},
+      "edges": {eid: state.edges[eid].to_dict() for eid in eids},
+      "zones": {zid: state.zones[zid].to_dict() for zid in zids},
+  }
+  return json.dumps(payload, separators=(",", ":")).encode("utf-8")

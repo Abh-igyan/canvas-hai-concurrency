@@ -1,0 +1,182 @@
+[
+  {
+    "key": "long2025doubleagents",
+    "arxiv_id": "2509.12626v4",
+    "url": "https://arxiv.org/abs/2509.12626v4",
+    "title": "DoubleAgents: Human-Agent Alignment in a Socially Embedded Workflow",
+    "authors": "Tao Long et al.",
+    "venue_or_year": "2025 | 22 pages, 6 figures. ACM Conference on Human-AI Complementarity and...",
+    "takeaway": "Aligning agentic AI with user intent is critical for delegating complex, socially embedded tasks, yet user preferences are often implicit, evolving, and difficult to specify upfront. We present DoubleAgents, a system for human-agent alignment in coordination tasks, grounded in distributed cognition."
+  },
+  {
+    "key": "lee2026coordinated",
+    "arxiv_id": "2607.22854v2",
+    "url": "https://arxiv.org/abs/2607.22854v2",
+    "title": "Coordinated Networking for On-Device Agent-Augmented Real-Time Communication",
+    "authors": "Goodsol Lee et al.",
+    "venue_or_year": "2026 | Accepted to USENIX NSDI 2027",
+    "takeaway": "AI agents are enabling a new paradigm of agent-augmented real-time communication (RTC), where humans focus on high-level collaboration, while agents autonomously retrieve, analyze, and generate information in real time to support their interactions."
+  },
+  {
+    "key": "bansal2024challenges",
+    "arxiv_id": "2412.10380v1",
+    "url": "https://arxiv.org/abs/2412.10380v1",
+    "title": "Challenges in Human-Agent Communication",
+    "authors": "Gagan Bansal et al.",
+    "venue_or_year": "2024 | cs.HC",
+    "takeaway": "Remarkable advancements in modern generative foundation models have enabled the development of sophisticated and highly capable autonomous agents that can observe their environment, invoke tools, and communicate with other agents to solve problems."
+  },
+  {
+    "key": "park2025vidguardr1",
+    "arxiv_id": "2510.02282v3",
+    "url": "https://arxiv.org/abs/2510.02282v3",
+    "title": "VidGuard-R1: AI-Generated Video Detection and Explanation via Reasoning MLLMs and RL",
+    "authors": "Kyoungjun Park et al.",
+    "venue_or_year": "2025 | Accepted to ICLR 2026",
+    "takeaway": "The rapid proliferation of AI-generated video necessitates robust detection tools that offer both high accuracy and human-interpretable explanations."
+  },
+  {
+    "key": "suh2023sensecape",
+    "arxiv_id": "2305.11483v2",
+    "url": "https://arxiv.org/abs/2305.11483v2",
+    "title": "Sensecape: Enabling Multilevel Exploration and Sensemaking with Large Language Models",
+    "authors": "Sangho Suh et al.",
+    "venue_or_year": "2023 | 18 pages, 14 figures, Proceedings of the 36th Annual ACM Symposium ...",
+    "takeaway": "People are increasingly turning to large language models (LLMs) for complex information tasks like academic research or planning a move to another city. However, while they often require working in a nonlinear manner -- e.g."
+  },
+  {
+    "key": "ma2026zoro",
+    "arxiv_id": "2604.15625v3",
+    "url": "https://arxiv.org/abs/2604.15625v3",
+    "title": "ZORO: Active Controls to Support Rule Following in Vibe Coding",
+    "authors": "Jenny Ma et al.",
+    "venue_or_year": "2026 | 18 pages, 4 figures",
+    "takeaway": "Rules files (e.g., AGENTS$.$md, CLAUDE$.$md) are the primary mechanism for human-agent alignment when developers vibe code. However, they remain passive: it is not immediately apparent when rules are being used or followed, or how to improve them."
+  },
+  {
+    "key": "jiang2023graphologue",
+    "arxiv_id": "2305.11473v2",
+    "url": "https://arxiv.org/abs/2305.11473v2",
+    "title": "Graphologue: Exploring Large Language Model Responses with Interactive Diagrams",
+    "authors": "Peiling Jiang et al.",
+    "venue_or_year": "2023 | cs.HC",
+    "takeaway": "Large language models (LLMs) have recently soared in popularity due to their ease of access and the unprecedented ability to synthesize text responses to diverse user questions. However, LLMs like ChatGPT present significant limitations in supporting complex information tasks due to the insufficient affordances of the text-based medium and linear conversational structure."
+  },
+  {
+    "key": "yi2026multiagent",
+    "arxiv_id": "2606.15684v1",
+    "url": "https://arxiv.org/abs/2606.15684v1",
+    "title": "Multi-agent Framework for Time-Sensitive Complementary Collaboration in Minecraft",
+    "authors": "Juheon Yi et al.",
+    "venue_or_year": "2026 | cs.AI",
+    "takeaway": "We present TickingCollabBench, a Minecraft-based multi-agent benchmark for a novel class of time-sensitive complementary collaboration tasks. Our benchmark reflects four core characteristics of real-world collaboration: agent heterogeneity, mandatory collaboration, dynamic environments, and strict real-time constraints with failure risks."
+  },
+  {
+    "key": "mozannar2025magenticui",
+    "arxiv_id": "2507.22358v1",
+    "url": "https://arxiv.org/abs/2507.22358v1",
+    "title": "Magentic-UI: Towards Human-in-the-loop Agentic Systems",
+    "authors": "Hussein Mozannar et al.",
+    "venue_or_year": "2025 | cs.AI",
+    "takeaway": "AI agents powered by large language models are increasingly capable of autonomously completing complex, multi-step tasks using external tools. Yet, they still fall short of human-level performance in most domains including computer use, software development, and research."
+  },
+  {
+    "key": "wang2025interaction",
+    "arxiv_id": "2506.11718v2",
+    "url": "https://arxiv.org/abs/2506.11718v2",
+    "title": "Interaction, Process, Infrastructure: A Unified Framework for Human-Agent Collaboration",
+    "authors": "Yun Wang, Yan Lu",
+    "venue_or_year": "2025 | cs.HC",
+    "takeaway": "While AI tools are increasingly prevalent in knowledge work, they remain fragmented, lacking the architectural foundation for sustained, adaptive collaboration. We argue this limitation stems from their inability to represent and manage the structure of collaborative work."
+  },
+  {
+    "key": "wang2026rewriting",
+    "arxiv_id": "2601.08565v2",
+    "url": "https://arxiv.org/abs/2601.08565v2",
+    "title": "Rewriting Video: Text-Driven Reauthoring of Video Footage",
+    "authors": "Sitong Wang et al.",
+    "venue_or_year": "2026 | cs.HC",
+    "takeaway": "Video is a powerful medium for communication and storytelling, yet reauthoring existing footage remains challenging. Even simple edits often demand expertise, time, and careful planning, constraining how creators envision and shape their narratives."
+  },
+  {
+    "key": "shi2025brickify",
+    "arxiv_id": "2502.21219v1",
+    "url": "https://arxiv.org/abs/2502.21219v1",
+    "title": "Brickify: Enabling Expressive Design Intent Specification through Direct Manipulation on Design Tokens",
+    "authors": "Xinyu Shi et al.",
+    "venue_or_year": "2025 | CHI 2025",
+    "takeaway": "Expressing design intent using natural language prompts requires designers to verbalize the ambiguous visual details concisely, which can be challenging or even impossible. To address this, we introduce Brickify, a visual-centric interaction paradigm -- expressing design intent through direct manipulation on design tokens. Brickify extracts visual elements (e.g."
+  },
+  {
+    "key": "wang2026from",
+    "arxiv_id": "2610.12230v1",
+    "url": "https://arxiv.org/abs/2610.12230v1",
+    "title": "From Prompting to Composing: A Spatial Canvas Interface for Poster Generation",
+    "authors": "Yitong Wang et al.",
+    "venue_or_year": "2026 | Project page: https://snowflakewang.github.io/Compo-Page/ GitHub: h...",
+    "takeaway": "Text prompting is an indirect interface for poster generation, requiring users to encode inherently two-dimensional composition intent into a one-dimensional sequence of words."
+  },
+  {
+    "key": "tseng2026one",
+    "arxiv_id": "2610.06852v1",
+    "url": "https://arxiv.org/abs/2610.06852v1",
+    "title": "One Figure, Every Canvas: Editable Flowchart Relayout via Agentic Pipeline",
+    "authors": "Shih-Chen Tseng et al.",
+    "venue_or_year": "2026 | Project page: https://onefigureeverycanvas.vercel.app/",
+    "takeaway": "Pipeline figures in ML papers must be repurposed across many canvases, including paper columns, 16:9 slides, portrait posters, 1:1 social teasers, 9:16 phone previews. Each format imposes a different aspect ratio on the same computational graph, where any silently broken connection misrepresents the method."
+  },
+  {
+    "key": "ge2026voca",
+    "arxiv_id": "2610.04706v1",
+    "url": "https://arxiv.org/abs/2610.04706v1",
+    "title": "VoCa: Designing Speech-Canvas Interaction for Voice-Based Conversational Agents",
+    "authors": "Yate Ge et al.",
+    "venue_or_year": "2026 | 22 pages, 11 figures, 5 tables",
+    "takeaway": "People write and sketch while speaking to explain, organize, and develop content together. Inspired by these practices, we investigate how voice agents can use a canvas alongside speech in multi-turn conversations with users."
+  },
+  {
+    "key": "jang2026ace",
+    "arxiv_id": "2608.24103v1",
+    "url": "https://arxiv.org/abs/2608.24103v1",
+    "title": "ACE: A Self-Correcting Agentic Canvas Editor for Multi-Slide Presentation Automation",
+    "authors": "JooYoung Jang et al.",
+    "venue_or_year": "2026 | 26 pages, 12 figures, EMNLP 2026 Industry Track (Main paper)",
+    "takeaway": "Commercial design platforms increasingly edit documents through large language model (LLM) agents, but two practical problems block reliable deployment: legacy document formats expose only \\emph{flat}, absolutely positioned elements, so agents must recompute coordinates and routinely break layouts; and design has no unique ground truth, so diff-against-reference metrics penaliz."
+  },
+  {
+    "key": "lin2026jarvishub",
+    "arxiv_id": "2607.23588v1",
+    "url": "https://arxiv.org/abs/2607.23588v1",
+    "title": "JarvisHub: An Open Harness for Canvas-Native Multimodal Creative Agents",
+    "authors": "Yunlong Lin et al.",
+    "venue_or_year": "2026 | 15 pages, 9 figures. Project page: https://www.jarvishub.site/ Code...",
+    "takeaway": "Creative AI is moving from single-step asset generation toward long-horizon multimodal production. Although recent generative models can synthesize high-quality images, videos, audio clips, UI elements, storyboards, slides, and other creative assets, real-world creative work requires more than isolated prompt-output interactions."
+  },
+  {
+    "key": "he2026yeasieragent",
+    "arxiv_id": "2606.13722v1",
+    "url": "https://arxiv.org/abs/2606.13722v1",
+    "title": "YeasierAgent: Agentic Social Sandbox as a Canvas for Intent-Driven Creation of Platform-Agnostic Symbiotic Agent-Native Applications",
+    "authors": "Jory He",
+    "venue_or_year": "2026 | cs.AI",
+    "takeaway": "This paper introduces YeasierAgent, an application-building paradigm based on symbiotic agents, narrative worlds, and scene-aware interaction. It challenges the conventional device-coupled model of software by redefining applications as collaborative spaces among users, agents, and worlds."
+  },
+  {
+    "key": "mondal2026canvas",
+    "arxiv_id": "2604.13452v1",
+    "url": "https://arxiv.org/abs/2604.13452v1",
+    "title": "CANVAS: Continuity-Aware Narratives via Visual Agentic Storyboarding",
+    "authors": "Ishani Mondal et al.",
+    "venue_or_year": "2026 | cs.CL",
+    "takeaway": "Long-form visual storytelling requires maintaining continuity across shots, including consistent characters, stable environments, and smooth scene transitions. While existing generative models can produce strong individual frames, they fail to preserve such continuity, leading to appearance changes, inconsistent backgrounds, and abrupt scene shifts."
+  },
+  {
+    "key": "yun2026modeling",
+    "arxiv_id": "2603.11569v1",
+    "url": "https://arxiv.org/abs/2603.11569v1",
+    "title": "Modeling Sequential Design Actions as Designer Externalization on an Infinite Canvas",
+    "authors": "Yejin Yun et al.",
+    "venue_or_year": "2026 | cs.HC",
+    "takeaway": "Infinite canvas platforms are becoming central to contemporary design practice, enabling designers to externalize cognition through the spatial arrangement of multimodal artifacts. As AI agents increasingly generate and organize content within these environments, their impact on designers' externalization processes remains underexplored."
+  }
+]

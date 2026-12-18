@@ -1,0 +1,109 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\title{\textbf{When Structural Concurrency Fails: Small Semantic Diff Verification for Concurrent Human--Agent Canvas Collaboration}}
+\author{Abhigyan \\ \small Working Pilot Technical Report --- Real Gemini API Calls, Pre-Human-Annotation Release}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When users edit cards, prose labels, and visual styling concurrently while an AI agent plans on a shared 2D canvas, structural optimistic concurrency (\texttt{Field-Versions + Spatial Rules}) prevents geometric collisions yet misses semantic breaks where nothing moves or overlaps. Using live Google Gemini calls (\texttt{gemini-3.5-flash-lite} planner; \texttt{gemini-3.1-flash-lite} checker) across 40 developer-authored scenarios and a 9--100 node scale sweep, we evaluate a \textbf{Conservative Semantic Cascade} (\texttt{Structural/Rule Pre-Filter} $\rightarrow$ \texttt{Small Diff-Verifier} $\rightarrow$ \texttt{Selective Replan}). Against developer design intent (pending blind human labels), \texttt{Field+Rules} missed \textbf{15/15} core semantic breaks, whereas the cascade observed \textbf{0/15} missed breaks (95\% upper bound $\le 18.1\%$) and \textbf{0/15} false aborts ($\le 18.1\%$), eliminating \textbf{2/15} benign-recolor false aborts from the standalone verifier. We report both an awkward cross-run flip on ambiguous Board~34 and a fair ablation of single-call patching (\texttt{Diff-or-Patch}): withholding zone geometry caused \textbf{5/20} (\textbf{25.0\%}) out-of-zone patches, while supplying local zone bounds cut spatial failures to \textbf{1/31} (\textbf{3.2\%}) at the cost of \textbf{2.29$\times$} verifier tokens (\textbf{703.9} vs.\ \textbf{307.5}) and unnecessary rewrites on \textbf{9/15} (\textbf{60.0\%}) harmless edits. Across 9--100 nodes, diff-verifier cost stays flat ($O(1)$: \textbf{294} $\rightarrow$ \textbf{295} tokens) while replanning scales linearly ($O(N)$: \textbf{900} $\rightarrow$ \textbf{6,014} tokens), pushing cost break-even tolerance to $p_{\text{stale}} < 95.1\%$ at $1.7\times$ median speedup (\textbf{977\,ms} vs.\ \textbf{1,651\,ms}) with public API tail spikes noted.
+\end{abstract}
+
+\section{Introduction}
+Shared collaborative canvases violate chat turn-taking. In CLEO, Figma designers edited concurrently during \textbf{33.73\%} of agent turns~\cite{son2026cleo}, while asynchronous delay sharply degrades coordination in dynamic collaborative benchmarks (TickingCollabBench drops GPT-5.1 success from 0.42 to 0.15~\cite{yi2026tickingcollab}; HAFS analyzes distributed real-time agent latency~\cite{lee2026hafs}). Turn locks~\cite{lin2026jarvishub} halt user flow, while serialization and process gates~\cite{zhang2026tmerge,ma2026zoro} do not resolve prose-level staleness on 2D canvases~\cite{suh2023sensecape,jiang2023graphologue,shi2025brickify,wang2026compo,tseng2026onefigure,jang2026ace,ge2026voca}.
+
+Crucially, concurrent canvas edits often alter task validity without breaking code-checkable geometry: relabeling a service to \texttt{[DEPRECATED / NO PII]}, changing a sink role to batch-only, adding a matching card elsewhere, or recoloring a security card bright red (\texttt{\#ef4444}) for urgency. Conversely, minor wording clarifications can touch target cards harmlessly.
+
+\section{What We Got Wrong: Dead Ends}
+\begin{enumerate}
+  \item \textbf{Deterministic simulation \& self-grading rules:} Early experiments tested rule checks over scripted layout planners; validation shared logic with task success, inflating scores toward circular perfection, while fixed graph-hop neighborhoods were merely artifacts of deterministic layout code and fail to capture prose-level semantic dependencies. We dropped all deterministic simulation benchmark claims.
+  \item \textbf{Perturbation probing:} Approximating an LLM's read-set by perturbing input nodes required 6--10 planner calls per commit---costing far more than simply replanning once.
+\end{enumerate}
+
+\section{Prototype \& Conservative Cascade}
+Our open FastAPI+SVG canvas prototype (\texttt{src/predicanvas/server.py}, Figure~\ref{fig:ui}) enforces containment (\texttt{BBox.contains\_box}), zero eviction, and non-blocking ghost escalation (\texttt{Expand Zone Limit (+N) \& Apply}) under active zones (\texttt{LOCK\_REGION}, \texttt{MAX\_CARDS}, \texttt{NO\_OVERLAP}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../outputs/figures/ui_ghost_escalated_fixed.png}
+  \caption{Interactive FastAPI+SVG prototype under saturated \texttt{MAX\_CARDS<=3}: zero eviction, contained ghosts, and explicit zone-limit escalation.}
+  \label{fig:ui}
+\end{figure}
+
+For semantic edits, commit validation runs three stages:
+\begin{itemize}
+  \item \textbf{Stage 1 (Pre-Filter, $<$0.1\,ms, 0 tokens):} Structural/rule violations trigger \texttt{HARD\_BREAK\_REPLAN}; pure \texttt{recolor\_node} edits receive \texttt{SAFE\_SKIP} \emph{only} when prompts omit color/urgency terms (\texttt{urgent}, \texttt{p0}, \texttt{critical}, \texttt{status}, \texttt{color}, \texttt{red}, \texttt{green}, \texttt{blocked}).
+  \item \textbf{Stage 2 (Small Diff-Verifier, \texttt{3.1-flash-lite}):} Sees only \texttt{TASK}, \texttt{AGENT\_PLAN}, and neutral \texttt{HUMAN\_DIFF} (\texttt{maxOutputTokens=256}), returning JSON \texttt{still\_valid}. Cost is $O(1)$ in canvas size.
+  \item \textbf{Stage 3 (Selective Replan, \texttt{3.5-flash-lite}):} Invoked only when Stage~1 flags a hard break or Stage~2 predicts staleness.
+\end{itemize}
+
+\section{Pilot Setup \& Honesty Constraints}
+We evaluate 40 developer-authored boards across Triage, Architecture, and Synthesis: \textbf{30 Core boards} (15 intended breaks, 15 intended harmless edits) plus \textbf{10 Ambiguous boards} (Boards~30--39: tech debt vs.\ bug, red urgency, workaround escalation, iOS beta UI glitch, 5\% canary shadow traffic, hashed \texttt{user\_id} PII, 60s micro-batch, minor latency drift, pending-PR quote, minor typos). \textbf{No human ratings are included yet}; core detection metrics reflect author design intent pending completion of our shuffled 40-item blind human packet (\texttt{outputs/blind\_annotation\_packet.csv}). All calls use one vendor family (Google Gemini).
+
+\section{Pilot Results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../outputs/figures/fig_pilot_baselines.png}
+  \caption{Core~30 failure modes (left) and per-check mean tokens (right). \texttt{Conservative Cascade} avoids both \texttt{Field+Rules} misses (15/15) and over-patching harmless rewrites seen in \texttt{Diff-or-Patch (+Zone Geo)} (9/15).}
+  \label{fig:baselines}
+\end{figure*}
+
+\subsection{Parse Reliability, Stability, and Awkward Flips}
+With \texttt{maxOutputTokens=256}, \textbf{120/120} verifier calls parsed cleanly (0 clips). Within-run consistency over 3 repeats was \textbf{0/30} flips on Core~30 (95\% upper bound $\le 9.5\%$) and \textbf{0/10} on Ambiguous~10 (\textbf{0/40} combined, 95\% UB $\le 7.2\%$). \textbf{Awkward result:} Ambiguous Board~34 (\emph{5\% canary shadow traffic}) flipped between runs---\texttt{[True, True]} in preflight \texttt{--smoke} vs.\ \texttt{[False, False, False]} in \texttt{--run-main}.
+
+\subsection{Core 30 Behavior \& Fair Patch Baseline Ablation}
+
+\begin{table}[t]
+  \centering
+  \caption{40-board pilot summary (\texttt{9} nodes/board; CIs are 95\% Wilson or one-sided 95\% exact upper bounds for $0/N$).}
+  \label{tab:main}
+  \scriptsize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Policy & Miss (\texttt{/15}) & Harmless (\texttt{/15}) & Tok & Med/p95 (ms) \\
+    \midrule
+    Field+Rules & 15/15 & 0/15 & 0 & $<$0.1 \\
+    Diff-Verifier (3x) & 0/15 ($\le$18\%) & 2/15 ([3.7,38]\%) & 307.5 & 976/7043 \\
+    \textbf{Cascade} & \textbf{0/15} ($\le$18\%) & \textbf{0/15} ($\le$18\%) & \textbf{276.8} & --- \\
+    Diff-Patch (Diff) & 1+3/15 & 1/15 & 379.2 & 1005/6573 \\
+    Diff-Patch (+Geo) & 1+1/15 & 9/15 ([36,80]\%) & 703.9 & 1206/24162 \\
+    Always-Replan & 0/15 & 15/15 (replans) & 839.6 & 1613/4866 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:baselines} and Table~\ref{tab:main} summarize core findings:
+\begin{itemize}
+  \item \textbf{\texttt{Field+Rules} fails semantically:} Silently missed \textbf{15/15} core semantic breaks.
+  \item \textbf{Cascade stops benign false aborts:} Pre-filtering skipped \textbf{4/40} (\textbf{10.0\%}) color-insensitive recolors while routing Board~31 (\texttt{\#ef4444} red urgency) to verification, cutting verifier false aborts from \textbf{2/15} (\textbf{13.3\%}) to \textbf{0/15}.
+  \item \textbf{Fair \texttt{Diff-or-Patch} analysis:} Diff-only patching lacked coordinates and produced \textbf{5/20} (\textbf{25.0\%}, 95\% CI $[11.2,46.9]\%$) \texttt{outside\_zone} errors alongside missing Board~18 (\texttt{n\_sink} role changed to batch-only). When given local zone bounds and occupant boxes (\texttt{--run-patch-geo}), spatial violations dropped to \textbf{1/31} (\textbf{3.2\%}, Board~7 collision), yet cost more than doubled to \textbf{703.9} tokens ($2.29\times$ verifier), Board~18 stayed missed, and the patcher unnecessarily rewrote \textbf{9/15} (\textbf{60.0\%}) harmless cases.
+\end{itemize}
+
+\subsection{$O(1)$ vs.\ $O(N)$ Scale Crossover ($N=9\text{--}100$)}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../outputs/figures/fig_scale_crossover.png}
+  \caption{Token (left) and median latency (right) scaling across $N \in \{9,25,50,100\}$ ($n=4$ trials/size).}
+  \label{fig:scale}
+\end{figure}
+
+Across $N \in \{9,25,50,100\}$ (Figure~\ref{fig:scale}), verifier tokens stay flat ($O(1)$: \textbf{294}, \textbf{292}, \textbf{289}, \textbf{295}), while replanning grows linearly ($O(N)$: \textbf{900}, \textbf{1,779}, \textbf{3,186}, \textbf{6,014}; $20.4\times$ at $N=100$). Cost break-even $p_{\text{stale}} < 1 - c_{\text{check}}/c_{\text{replan}}$ climbs from \textbf{67.4\%} ($N=9$) to \textbf{83.6\%} ($N=25$), \textbf{90.9\%} ($N=50$), and \textbf{95.1\%} ($N=100$). Note that \textbf{95.1\% measures pure cost break-even---not verifier accuracy}. At $N=100$, median latency is \textbf{977\,ms} vs.\ \textbf{1,651\,ms} ($1.7\times$; p95 \textbf{1,130} vs.\ \textbf{2,821\,ms}), though small trials at $N=25$ and $N=50$ saw API p95 spikes (\textbf{7,936} and \textbf{14,600\,ms}).
+
+\section{Limitations \& Next Steps}
+All findings rest on developer-authored scenarios (`n=15` core per class; `n=4` scale trials), one model family, and zero human labels. Immediate next steps are dual blind annotation (`outputs/blind_annotation_packet.csv`) and measuring real empirical $p_{\text{stale}}$ in live canvas logs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

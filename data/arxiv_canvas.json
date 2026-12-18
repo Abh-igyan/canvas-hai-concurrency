@@ -1,0 +1,185 @@
+{
+  "status": "success",
+  "results_count": 10,
+  "papers": [
+    {
+      "id": "2610.12230v1",
+      "title": "From Prompting to Composing: A Spatial Canvas Interface for Poster Generation",
+      "pdf_url": "https://arxiv.org/pdf/2610.12230v1",
+      "summary": "Text prompting is an indirect interface for poster generation, requiring users to encode inherently two-dimensional composition intent into a one-dimensional sequence of words. We introduce a Spatial Canvas Interface that enables users to directly compose generation intent in space through four complementary binding types: semantic, identity, text, and pixel, together with Text Specifications for individual elements and global appearance. Based on this interface, we develop Compo, a poster generation model adapted from a pretrained image editing model to understand Spatial Canvas inputs and Text Specifications. Compo supports both direct inference, where users explicitly construct the canvas, and agentic mode, where a high-level request is automatically translated into a planned Spatial Canvas. To train Compo, we develop a scalable pipeline that automatically constructs supervision data for different binding types and their combinations, enabling efficient adaptation without training a specialized poster generator from scratch. We further introduce a benchmark that evaluates adherence to individual binding types and their joint composition. Experiments show that Compo achieves stronger compositional controllability than both general-purpose image generation models and dedicated poster generation systems while maintaining high visual quality. By decoupling intent specification from visual generation, our work shifts poster generation from prompting toward composing.",
+      "published": "2026-10-08T16:16:06Z",
+      "comment": "Project page: https://snowflakewang.github.io/Compo-Page/ GitHub: https://github.com/snowflakewang/Compo",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yitong Wang",
+        "Fangyun Wei",
+        "Jinjing Zhao",
+        "Sirui Zhang",
+        "Hongyang Zhang",
+        "Dong Chen",
+        "Bo Dai",
+        "Yan Lu"
+      ]
+    },
+    {
+      "id": "2610.06852v1",
+      "title": "One Figure, Every Canvas: Editable Flowchart Relayout via Agentic Pipeline",
+      "pdf_url": "https://arxiv.org/pdf/2610.06852v1",
+      "summary": "Pipeline figures in ML papers must be repurposed across many canvases, including paper columns, 16:9 slides, portrait posters, 1:1 social teasers, 9:16 phone previews. Each format imposes a different aspect ratio on the same computational graph, where any silently broken connection misrepresents the method. We formulate aspect-ratio-adaptive flowchart relayout as a distinct task: given a raster flowchart and a target ratio, produce a structurally faithful, hallucination-free, editable layout. Existing methods fail characteristically: image-to-image models stretch blocks and reject extreme ratios, text-to-image agentic systems hallucinate content, and parse-then-render systems mis-route edges. We propose an agentic pipeline factored into Parse, Style, and Layout stages, each pairing a main agent with a critic that combines deterministic constraint checks with VLM visual feedback so connectivity is explicitly checked and prevented from being silently broken. Outputs are draw.io-editable mxGraph XML. On a curated benchmark of 100 flowcharts at five aspect ratios, evaluated by Gemini 3.1 Pro and validated against human judgments, our method reaches 68.6% Content Fidelity versus 11.2-41.4% for prior work. Project page: https://onefigureeverycanvas.vercel.app/",
+      "published": "2026-10-05T17:59:54Z",
+      "comment": "Project page: https://onefigureeverycanvas.vercel.app/",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Shih-Chen Tseng",
+        "Chih-Hsuan Chen",
+        "Ryan Yang",
+        "Hsi-An Chen",
+        "Chun-Wei Tuan Mu",
+        "Yu-Lun Liu"
+      ]
+    },
+    {
+      "id": "2610.04706v1",
+      "title": "VoCa: Designing Speech-Canvas Interaction for Voice-Based Conversational Agents",
+      "pdf_url": "https://arxiv.org/pdf/2610.04706v1",
+      "summary": "People write and sketch while speaking to explain, organize, and develop content together. Inspired by these practices, we investigate how voice agents can use a canvas alongside speech in multi-turn conversations with users. We conducted a two-part formative study: an observational study of how pairs coordinated speech and boardwork, followed by a design workshop that informed a design space for speech-canvas interaction with voice agents. Building on these insights, we developed VoCa, a voice agent that coordinates speech with visual object creation, annotation, and attention guidance. A five-day deployment with 18 participants examined usability, experiences of speech-canvas interaction, patterns of use, and desired improvements. Participants' experiences highlighted opportunities for speech-canvas interaction in learning, work, and daily life, alongside challenges in coordinating what agents say and show in ways users can follow and influence. These findings inform how voice agents can use a canvas alongside speech in conversation.",
+      "published": "2026-10-03T18:39:31Z",
+      "comment": "22 pages, 11 figures, 5 tables",
+      "primary_category": "cs.HC",
+      "authors": [
+        "Yate Ge",
+        "Run Yuan",
+        "Yueran Qi",
+        "Wenjie He",
+        "Jiaqi Mo",
+        "Yangshuo Chen",
+        "Wenbin Zuo",
+        "Xiaohua Sun",
+        "Weiwei Guo",
+        "Qi Wang"
+      ]
+    },
+    {
+      "id": "2608.24103v1",
+      "title": "ACE: A Self-Correcting Agentic Canvas Editor for Multi-Slide Presentation Automation",
+      "pdf_url": "https://arxiv.org/pdf/2608.24103v1",
+      "summary": "Commercial design platforms increasingly edit documents through large language model (LLM) agents, but two practical problems block reliable deployment: legacy document formats expose only \\emph{flat}, absolutely positioned elements, so agents must recompute coordinates and routinely break layouts; and design has no unique ground truth, so diff-against-reference metrics penalize valid-but-different outputs. We present \\textbf{ACE}, an agentic canvas editor over a \\emph{hierarchical scene-graph} with a presentation-specialized action space (98 tools), paired with \\textbf{CARE}, a content-aware router that feeds the agent only the relevant slice of each deck (avg.\\ $\\sim$89\\% input-token reduction), and a \\emph{self-correction} loop driven by a \\emph{ground-truth-free} instruction-following (IF) judge whose natural-language critique is fed back as the next-turn instruction. With a fixed backbone, a scene-graph editor in a \\emph{single turn} already matches a same-backbone \\emph{agentic} HTML pipeline that iterates internally; adding self-correction lifts ACE significantly above it on instruction following (IF 4.23 vs.\\ 3.81 on the full 94-task benchmark, paired $p{=}.010$, replicated by an out-of-loop judge) at 1.75$\\times$ the speed and $\\sim$44\\% lower cost. VQ means are statistically indistinguishable, but 26 blind raters prefer ACE overall (58.7\\% decisive win-rate) and prefer the self-corrected output 81\\% of the time; the ranking is invariant across three judge families, and out-of-loop judges retain two-thirds of the self-correction gain, bounding circularity. 66\\% of cases halt after one pass, and a strict-peak rollback removes every observed regression.",
+      "published": "2026-08-25T06:05:17Z",
+      "comment": "26 pages, 12 figures, EMNLP 2026 Industry Track (Main paper)",
+      "primary_category": "cs.AI",
+      "authors": [
+        "JooYoung Jang",
+        "Taegyeong Lee",
+        "Jihyeon Park",
+        "Nojun Kwak"
+      ]
+    },
+    {
+      "id": "2607.23588v1",
+      "title": "JarvisHub: An Open Harness for Canvas-Native Multimodal Creative Agents",
+      "pdf_url": "https://arxiv.org/pdf/2607.23588v1",
+      "summary": "Creative AI is moving from single-step asset generation toward long-horizon multimodal production. Although recent generative models can synthesize high-quality images, videos, audio clips, UI elements, storyboards, slides, and other creative assets, real-world creative work requires more than isolated prompt-output interactions. It involves references, drafts, alternatives, edits, failed attempts, version relations, tool actions, evaluation signals, and human feedback, which together form an evolving project state. Existing prompt-based, chat-based, and node-based generation systems only partially support this state, as they often discard intermediate context, rely on linear conversations, or require manually specified workflows. Recent commercial systems indicate a shift toward agent-assisted creative production, but their closed architectures make it difficult to study how agents represent context, choose tools, revise artifacts, recover from failures, and maintain consistency over time. To address this gap, we introduce JarvisHub, a canvas-native creative agent harness for long-horizon multimodal creation. JarvisHub treats an editable canvas as the user workspace, the agent's external memory, action space, and shared project state, representing multimodal artifacts, dependencies, versions, and feedback as typed canvas nodes and links. Through a three-layer architecture of canvas state, protocol bridge, and agent runtime, JarvisHub enables agents to act within an inspectable and editable creative state. This design moves creative agents beyond isolated tool use toward sustained, human-steerable creative automation, where agents can progressively plan, generate, revise, and organize multimodal projects while users remain able to inspect, guide, and intervene throughout the process.",
+      "published": "2026-07-26T10:36:24Z",
+      "comment": "15 pages, 9 figures. Project page: https://www.jarvishub.site/ Code github: https://github.com/LYL1015/JarvisHub",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Yunlong Lin",
+        "Zixu Lin",
+        "Zhaohu Xing",
+        "Biqiang Li",
+        "Chenxin Li",
+        "Haonan Wang",
+        "Haitao Wu",
+        "Hengyu Liu",
+        "Jianghai Chen",
+        "Kaituo Feng",
+        "Kaixin Li",
+        "Shawn Chen",
+        "Shijue Huang",
+        "Sixiang Chen",
+        "Tsung-Yi Ho",
+        "Wenxuan Huang",
+        "Xiangyan Liu",
+        "Xiaomeng Hu",
+        "Xuanhua He",
+        "Yan Sun",
+        "Yunqing Zhao",
+        "Zhiqin Yang",
+        "Zehan Wang",
+        "Zhengyang Tang",
+        "Tianyu Pang",
+        "Xiangyu Yue"
+      ]
+    },
+    {
+      "id": "2606.15867v5",
+      "title": "From Context to Canvas: Benchmark Dataset and Verify-then-Route Framework for Multi-Subject Reference-Based Image Generation",
+      "pdf_url": "https://arxiv.org/pdf/2606.15867v5",
+      "summary": "Personalized image generation should compose several people, each with the right objects and outfits, in a specified scene, yet current generators collapse as references are added and existing benchmarks do not capture this degradation. We introduce CogCanvas, a benchmark of 1,361 compositional prompts with 2--5 subjects, 1,952 curated references (100 people, 115 objects and fashion items, 29 scenes), and graphs specifying interactions and spatial relations. It adds two metrics: BG-Sim for background fidelity outside foreground regions, and Attr-VQA for person--item binding, with 76.5% agreement with human majority judgments. We also propose Context2Canvas, a training-free multi-agent framework built on a verify-then-route principle: agents verify a layout against a hierarchical scene graph, and its masks then route each reference to its own region in a two-phase renderer that grounds references independently before refining them jointly. Context2Canvas achieves 2.5x the attribute-binding score of the strongest published baseline, with larger gains as the subject count increases. Project page: https://longbaocoder2.github.io/cogcanvas",
+      "published": "2026-06-14T15:38:24Z",
+      "primary_category": "cs.CV",
+      "authors": [
+        "Long-Bao Nguyen",
+        "Quang-Khai Le",
+        "Tam V. Nguyen",
+        "Minh-Triet Tran",
+        "Trung-Nghia Le"
+      ]
+    },
+    {
+      "id": "2606.13722v1",
+      "title": "YeasierAgent: Agentic Social Sandbox as a Canvas for Intent-Driven Creation of Platform-Agnostic Symbiotic Agent-Native Applications",
+      "pdf_url": "https://arxiv.org/pdf/2606.13722v1",
+      "summary": "This paper introduces YeasierAgent, an application-building paradigm based on symbiotic agents, narrative worlds, and scene-aware interaction. It challenges the conventional device-coupled model of software by redefining applications as collaborative spaces among users, agents, and worlds. We present a system architecture that achieves two primary contributions: (1) enabling the rapid, cross-platform construction of agent-native applications by utilizing platform-agnostic interactive units (agents, scenes, dialogue) rather than fixed graphical layouts; and (2) unifying the emotional companionship and practical tool execution attributes of intelligent agents within a single experiential sandbox. By integrating automated generation, user-created worlds, and spatial multi-agent collaboration, YeasierAgent formalizes the category of Symbiotic Agent-Native Applications, demonstrating a shift from isolated, tool-specific chatbots toward cohesive, socially embedded computational environments.",
+      "published": "2026-06-11T08:27:49Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Jory He"
+      ]
+    },
+    {
+      "id": "2604.13452v1",
+      "title": "CANVAS: Continuity-Aware Narratives via Visual Agentic Storyboarding",
+      "pdf_url": "https://arxiv.org/pdf/2604.13452v1",
+      "summary": "Long-form visual storytelling requires maintaining continuity across shots, including consistent characters, stable environments, and smooth scene transitions. While existing generative models can produce strong individual frames, they fail to preserve such continuity, leading to appearance changes, inconsistent backgrounds, and abrupt scene shifts. We introduce CANVAS (Continuity-Aware Narratives via Visual Agentic Storyboarding), a multi-agent framework that explicitly plans visual continuity in multi-shot narratives. CANVAS enforces coherence through character continuity, persistent background anchors, and location-aware scene planning for smooth transitions within the same setting We evaluate CANVAS on two storyboard generation benchmarks ST-BENCH and ViStoryBench and introduce a new challenging benchmark HardContinuityBench for long-range narrative consistency. CANVAS consistently outperforms the best-performing baseline, improving background continuity by 21.6%, character consistency by 9.6% and props consistency by 7.6%.",
+      "published": "2026-04-15T04:03:47Z",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Ishani Mondal",
+        "Yiwen Song",
+        "Mihir Parmar",
+        "Palash Goyal",
+        "Jordan Boyd-Graber",
+        "Tomas Pfister",
+        "Yale Song"
+      ]
+    },
+    {
+      "id": "2603.11569v1",
+      "title": "Modeling Sequential Design Actions as Designer Externalization on an Infinite Canvas",
+      "pdf_url": "https://arxiv.org/pdf/2603.11569v1",
+      "summary": "Infinite canvas platforms are becoming central to contemporary design practice, enabling designers to externalize cognition through the spatial arrangement of multimodal artifacts. As AI agents increasingly generate and organize content within these environments, their impact on designers' externalization processes remains underexplored. We report a field study with eight professional designers comparing workflows with and without an AI organizing agent. Through a sequence analysis of 5,838 design actions, we identify three key shifts: (1) AI integration reallocates cognitive effort from spatial management to content curation and relational structuring, without increasing active time; (2) a characteristic generate-and-curate cycle emerges in which designers' demands on the agent intensify while the agent's functional role adapts; and (3) AI's role evolves from a divergent catalyst in early stages to a convergent curator in later phases. These findings offer a behavioral model for designing phase-adaptive AI tools that support human-AI co-evolution on infinite canvases.",
+      "published": "2026-03-12T05:49:09Z",
+      "primary_category": "cs.HC",
+      "doi": "10.1145/3772363.3799044",
+      "authors": [
+        "Yejin Yun",
+        "Seung Won Lee",
+        "Jiin Choi",
+        "Kyung Hoon Hyun"
+      ]
+    },
+    {
+      "id": "2602.15090v2",
+      "title": "The Agentic Automation Canvas: a structured framework for agentic AI project design",
+      "pdf_url": "https://arxiv.org/pdf/2602.15090v2",
+      "summary": "Agentic AI prototypes are being deployed across domains with increasing speed, yet no methodology for their structured design, governance, and prospective evaluation has been established. Existing AI documentation practices and guidelines -- Model Cards, Datasheets, or NIST AI RMF -- are either retrospective or lack machine-readability and interoperability. We present the Agentic Automation Canvas (AAC), a structured framework for the prospective design of agentic systems and a tool to facilitate communication between their users and developers. The AAC captures six dimensions of an automation project: definition and scope; user expectations with quantified benefit metrics; developer feasibility assessments; governance staging; data access and sensitivity; and outcomes. The framework is implemented as a semantic web-compatible metadata schema with controlled vocabulary and mappings to established ontologies such as Schema$\\mathrm{.}$org and W3C DCAT. It is made accessible through a privacy-preserving, fully client-side web application with real-time validation. Completed canvases export as FAIR-compliant RO-Crates, yielding versioned, shareable, and machine-interoperable project contracts between users and developers. We describe the schema design, benefit quantification model, and prospective application to diverse use cases from research, clinical, and institutional settings. The AAC and its web application are available as open-source code and interactive web form at https://aac.slolab.ai$\\mathrm{.}$",
+      "published": "2026-02-16T16:46:04Z",
+      "comment": "12 pages, 2 figures",
+      "primary_category": "cs.SE",
+      "authors": [
+        "Sebastian Lobentanzer"
+      ]
+    }
+  ]
+}

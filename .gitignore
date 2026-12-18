@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.*
+*.key
+
+# Keep blind evaluation answer key private locally until human labels finish
+outputs/blind_answer_key_PRIVATE.csv
+
+# Exclude cached third-party paper downloads & temporary scratch/superseded artifacts from GitHub
+papers/
+outputs/*.zip
+outputs/prompt_sent.txt
+outputs/run_metrics.json
+outputs/benchmark_summary.md
+outputs/benchmark_results.json
+outputs/figures/fig1_invalidation_traps.png
+outputs/figures/fig2_latency_sweep.png
+outputs/figures/fig3_card_sorting_tradeoffs.png
+
+# Python / Virtualenv / Caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / Editor / Scratch
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

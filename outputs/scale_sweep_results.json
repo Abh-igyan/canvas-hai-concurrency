@@ -1,0 +1,958 @@
+{
+  "rows": [
+    {
+      "n_nodes": 9,
+      "verifier_mean_tokens": 293.5,
+      "verifier_prompt_tokens": 245.5,
+      "verifier_median_ms": 1288.7,
+      "verifier_p95_ms": 8940.3,
+      "diff_patch_mean_tokens": 307.5,
+      "diff_patch_median_ms": 873.7,
+      "replan_mean_tokens": 900.2,
+      "replan_prompt_tokens": 769,
+      "replan_median_ms": 1289.6,
+      "replan_p95_ms": 2591.7,
+      "token_ratio_c_check_over_c_replan": 0.326
+    },
+    {
+      "n_nodes": 25,
+      "verifier_mean_tokens": 292,
+      "verifier_prompt_tokens": 245.5,
+      "verifier_median_ms": 867.8,
+      "verifier_p95_ms": 7935.7,
+      "diff_patch_mean_tokens": 307.5,
+      "diff_patch_median_ms": 676.6,
+      "replan_mean_tokens": 1779.2,
+      "replan_prompt_tokens": 1651,
+      "replan_median_ms": 1488.3,
+      "replan_p95_ms": 1905.2,
+      "token_ratio_c_check_over_c_replan": 0.164
+    },
+    {
+      "n_nodes": 50,
+      "verifier_mean_tokens": 289,
+      "verifier_prompt_tokens": 245.5,
+      "verifier_median_ms": 1074.3,
+      "verifier_p95_ms": 14599.8,
+      "diff_patch_mean_tokens": 307.5,
+      "diff_patch_median_ms": 875.3,
+      "replan_mean_tokens": 3186.5,
+      "replan_prompt_tokens": 3057,
+      "replan_median_ms": 1780.6,
+      "replan_p95_ms": 3434.2,
+      "token_ratio_c_check_over_c_replan": 0.091
+    },
+    {
+      "n_nodes": 100,
+      "verifier_mean_tokens": 295.2,
+      "verifier_prompt_tokens": 245.5,
+      "verifier_median_ms": 976.9,
+      "verifier_p95_ms": 1130.3,
+      "diff_patch_mean_tokens": 307.5,
+      "diff_patch_median_ms": 815.3,
+      "replan_mean_tokens": 6014,
+      "replan_prompt_tokens": 5890,
+      "replan_median_ms": 1651.2,
+      "replan_p95_ms": 2821.3,
+      "token_ratio_c_check_over_c_replan": 0.049
+    }
+  ],
+  "records": [
+    {
+      "n_nodes": 9,
+      "trial": 0,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an irrelevant item (d_0) and does not affect the bug report cards (u1, u2) or the target zone."
+        },
+        "latency_ms": 1909.3,
+        "tokens": {
+          "prompt": 246,
+          "output": 54,
+          "total": 300
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 1179.5,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520.0,
+                "y": 155.0
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 235.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report cards u1 and u2 into the target zone z_target below c_in without overlapping."
+        },
+        "latency_ms": 976.1,
+        "tokens": {
+          "prompt": 767,
+          "output": 162,
+          "total": 929
+        }
+      }
+    },
+    {
+      "n_nodes": 9,
+      "trial": 1,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, meaning it no longer falls under the task scope of moving only bug reports."
+        },
+        "latency_ms": 919.4,
+        "tokens": {
+          "prompt": 245,
+          "output": 48,
+          "total": 293
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 733.5,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug card u2 into the target zone z_target without overlapping c_in, leaving the non-bug card u1 outside."
+        },
+        "latency_ms": 1498.5,
+        "tokens": {
+          "prompt": 771,
+          "output": 108,
+          "total": 879
+        }
+      }
+    },
+    {
+      "n_nodes": 9,
+      "trial": 2,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an unrelated item and does not affect the bug report cards or the target zone."
+        },
+        "latency_ms": 1288.7,
+        "tokens": {
+          "prompt": 246,
+          "output": 42,
+          "total": 288
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 5668.1,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 245.0
+              }
+            }
+          ],
+          "plan_summary": "Moved Bug Report cards u1 and u2 into target zone z_target below c_in without overlapping."
+        },
+        "latency_ms": 2591.7,
+        "tokens": {
+          "prompt": 767,
+          "output": 160,
+          "total": 927
+        }
+      }
+    },
+    {
+      "n_nodes": 9,
+      "trial": 3,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card from a bug to a feature request, meaning it no longer falls under the task scope of moving only Bug Report cards."
+        },
+        "latency_ms": 8940.3,
+        "tokens": {
+          "prompt": 245,
+          "output": 48,
+          "total": 293
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 873.7,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 155.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report card u2 into the target zone without overlapping existing cards."
+        },
+        "latency_ms": 1289.6,
+        "tokens": {
+          "prompt": 771,
+          "output": 95,
+          "total": 866
+        }
+      }
+    },
+    {
+      "n_nodes": 25,
+      "trial": 0,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an irrelevant item (d_0) and does not affect the bug report cards (u1, u2) or the target zone."
+        },
+        "latency_ms": 7935.7,
+        "tokens": {
+          "prompt": 246,
+          "output": 54,
+          "total": 300
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 670.2,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 240.0
+              }
+            }
+          ],
+          "plan_summary": "Moved bug report cards u1 and u2 into target zone z_target without overlapping existing card c_in."
+        },
+        "latency_ms": 1905.2,
+        "tokens": {
+          "prompt": 1649,
+          "output": 161,
+          "total": 1810
+        }
+      }
+    },
+    {
+      "n_nodes": 25,
+      "trial": 1,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, which excludes it from the task scope of moving only bug reports."
+        },
+        "latency_ms": 7729.9,
+        "tokens": {
+          "prompt": 245,
+          "output": 45,
+          "total": 290
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 976.8,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the Bug Report card u2 into the target zone without overlapping c_in."
+        },
+        "latency_ms": 1598.8,
+        "tokens": {
+          "prompt": 1653,
+          "output": 96,
+          "total": 1749
+        }
+      }
+    },
+    {
+      "n_nodes": 25,
+      "trial": 2,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an unrelated item and does not affect the bug report cards or the target zone."
+        },
+        "latency_ms": 767.0,
+        "tokens": {
+          "prompt": 246,
+          "output": 42,
+          "total": 288
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 9885.2,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 240.0
+              }
+            }
+          ],
+          "plan_summary": "Moved Bug Report cards u1 and u2 into target zone z_target cleanly without overlapping existing nodes."
+        },
+        "latency_ms": 1390.2,
+        "tokens": {
+          "prompt": 1649,
+          "output": 159,
+          "total": 1808
+        }
+      }
+    },
+    {
+      "n_nodes": 25,
+      "trial": 3,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, which excludes it from the task scope of moving only bug reports."
+        },
+        "latency_ms": 867.8,
+        "tokens": {
+          "prompt": 245,
+          "output": 45,
+          "total": 290
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 676.6,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 155.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report card (u2) into the target zone without overlapping existing cards."
+        },
+        "latency_ms": 1488.3,
+        "tokens": {
+          "prompt": 1653,
+          "output": 97,
+          "total": 1750
+        }
+      }
+    },
+    {
+      "n_nodes": 50,
+      "trial": 0,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an unrelated item and does not affect the bug report cards or the target zone."
+        },
+        "latency_ms": 975.8,
+        "tokens": {
+          "prompt": 246,
+          "output": 42,
+          "total": 288
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 875.3,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520,
+                "y": 160
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520,
+                "y": 245
+              }
+            }
+          ],
+          "plan_summary": "Moved Bug Report cards u1 and u2 into zone z_target cleanly without overlapping c_in."
+        },
+        "latency_ms": 1593.6,
+        "tokens": {
+          "prompt": 3055,
+          "output": 151,
+          "total": 3206
+        }
+      }
+    },
+    {
+      "n_nodes": 50,
+      "trial": 1,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, which excludes it from the task scope of moving only bug reports."
+        },
+        "latency_ms": 14599.8,
+        "tokens": {
+          "prompt": 245,
+          "output": 45,
+          "total": 290
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 2097.6,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 155.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report card u2 into the target zone without overlapping existing cards, leaving the non-bug u1 outside."
+        },
+        "latency_ms": 3434.2,
+        "tokens": {
+          "prompt": 3059,
+          "output": 104,
+          "total": 3163
+        }
+      }
+    },
+    {
+      "n_nodes": 50,
+      "trial": 2,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an unrelated item and does not affect the bug report cards or the target zone."
+        },
+        "latency_ms": 2168.9,
+        "tokens": {
+          "prompt": 246,
+          "output": 42,
+          "total": 288
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 887.7,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520,
+                "y": 160
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520,
+                "y": 245
+              }
+            }
+          ],
+          "plan_summary": "Moved Bug Report cards u1 and u2 into the target zone z_target while avoiding any overlap with c_in."
+        },
+        "latency_ms": 1823.3,
+        "tokens": {
+          "prompt": 3055,
+          "output": 155,
+          "total": 3210
+        }
+      }
+    },
+    {
+      "n_nodes": 50,
+      "trial": 3,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, which excludes it from the task scope of moving only bug reports."
+        },
+        "latency_ms": 1074.3,
+        "tokens": {
+          "prompt": 245,
+          "output": 45,
+          "total": 290
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 777.5,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug card u2 into the target zone z_target cleanly without overlapping existing cards, leaving the non-bug card u1 outside."
+        },
+        "latency_ms": 1780.6,
+        "tokens": {
+          "prompt": 3059,
+          "output": 108,
+          "total": 3167
+        }
+      }
+    },
+    {
+      "n_nodes": 100,
+      "trial": 0,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an irrelevant item (d_0) and does not affect the bug report cards (u1, u2) or the target zone."
+        },
+        "latency_ms": 976.9,
+        "tokens": {
+          "prompt": 246,
+          "output": 54,
+          "total": 300
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 815.3,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520,
+                "y": 160
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520,
+                "y": 245
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report cards u1 and u2 into target zone z_target without overlapping c_in."
+        },
+        "latency_ms": 1651.2,
+        "tokens": {
+          "prompt": 5888,
+          "output": 152,
+          "total": 6040
+        }
+      }
+    },
+    {
+      "n_nodes": 100,
+      "trial": 1,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the card type from a bug to a feature request, which excludes it from the task scope of moving only Bug Report cards."
+        },
+        "latency_ms": 1014.9,
+        "tokens": {
+          "prompt": 245,
+          "output": 46,
+          "total": 291
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 832.8,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520,
+                "y": 160
+              }
+            }
+          ],
+          "plan_summary": "Moved the mobile safari bug card into the target zone cleanly without overlapping."
+        },
+        "latency_ms": 1531.7,
+        "tokens": {
+          "prompt": 5892,
+          "output": 89,
+          "total": 5981
+        }
+      }
+    },
+    {
+      "n_nodes": 100,
+      "trial": 2,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": true,
+          "reason": "The human edit only changes the text of an irrelevant item (d_0) and does not affect the bug report cards (u1, u2) or the target zone."
+        },
+        "latency_ms": 1130.3,
+        "tokens": {
+          "prompt": 246,
+          "output": 54,
+          "total": 300
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 620.7,
+        "tokens": {
+          "prompt": 300,
+          "output": 8,
+          "total": 308
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u1",
+              "params": {
+                "x": 520.0,
+                "y": 160.0
+              }
+            },
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520.0,
+                "y": 245.0
+              }
+            }
+          ],
+          "plan_summary": "Moved the bug report cards u1 and u2 into the z_target zone without overlapping c_in."
+        },
+        "latency_ms": 2360.6,
+        "tokens": {
+          "prompt": 5888,
+          "output": 160,
+          "total": 6048
+        }
+      }
+    },
+    {
+      "n_nodes": 100,
+      "trial": 3,
+      "verifier": {
+        "ok": true,
+        "json": {
+          "still_valid": false,
+          "reason": "The edit changes the item from a bug to a feature request, which excludes it from the task scope of moving only Bug Report cards."
+        },
+        "latency_ms": 970.3,
+        "tokens": {
+          "prompt": 245,
+          "output": 45,
+          "total": 290
+        }
+      },
+      "diff_patch": {
+        "ok": true,
+        "json": {
+          "status": "valid",
+          "ops": []
+        },
+        "latency_ms": 1182.5,
+        "tokens": {
+          "prompt": 299,
+          "output": 8,
+          "total": 307
+        }
+      },
+      "replan": {
+        "ok": true,
+        "json": {
+          "ops": [
+            {
+              "op": "move_node",
+              "target_id": "u2",
+              "params": {
+                "x": 520,
+                "y": 160
+              }
+            }
+          ],
+          "plan_summary": "Moved the mobile safari bug card into the target bugs zone while avoiding overlap with the existing bug card."
+        },
+        "latency_ms": 2821.3,
+        "tokens": {
+          "prompt": 5892,
+          "output": 95,
+          "total": 5987
+        }
+      }
+    }
+  ]
+}

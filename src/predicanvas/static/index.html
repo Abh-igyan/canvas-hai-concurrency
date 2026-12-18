@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrediCanvas — Concurrent Human-Agent Canvas Collaboration</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --pass: #16a34a;
+      --warn: #d97706;
+      --fail: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header {
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: var(--accent); font-weight: 600; }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; border-left: 1px solid var(--border); padding-left: 12px; }
+    select, button, input[type="text"] {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 500;
+    }
+    button { cursor: pointer; transition: 0.15s; }
+    button:hover { background: #f1f5f9; }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #1d4ed8; }
+    button.danger { color: var(--fail); border-color: #fecaca; background: #fef2f2; }
+    .main { flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+    .canvas-wrap { position: relative; overflow: hidden; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; }
+    svg#board { width: 100%; height: 100%; display: block; user-select: none; }
+    .lock-banner {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: none; z-index: 20;
+    }
+    .undo-toast {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 10px;
+      font-size: 12px; display: none; align-items: center; gap: 10px; z-index: 25;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.25);
+    }
+    .undo-toast button { background: #334155; color: #fff; border: none; padding: 4px 9px; }
+    .ghost-bar {
+      position: absolute; bottom: 18px; left: 18px; background: #fff;
+      border: 1px solid #bfdbfe; border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 10px 14px; max-width: 460px; display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1); z-index: 22; font-size: 12px;
+    }
+    .sidebar {
+      background: var(--panel); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 12px; gap: 12px; overflow-y: auto;
+    }
+    .card-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #fff; }
+    .card-box h3 { margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric { background: #f8fafc; border-radius: 8px; padding: 8px; }
+    .metric .val { font-size: 16px; font-weight: 700; }
+    .metric .lbl { font-size: 11px; color: var(--muted); }
+    .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; }
+    .log-item { font-size: 11px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; }
+    .log-item.applied { border-left: 3px solid var(--pass); }
+    .log-item.repaired_applied { border-left: 3px solid var(--warn); }
+    .log-item.aborted, .log-item.ghost_escalated { border-left: 3px solid var(--fail); }
+    .swatches { display: flex; gap: 5px; align-items: center; }
+    .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #94a3b8; cursor: pointer; }
+    .agent-cursor { pointer-events: none; transition: transform 0.35s ease; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PrediCanvas <span class="pill">Predicate-Checked Concurrency</span></div>
+    <div class="toolbar-group">
+      <label for="presetSelect" style="font-size:12px;color:var(--muted);">Preset:</label>
+      <select id="presetSelect">
+        <option value="flowchart">Flowchart Relayout</option>
+        <option value="sorting">Rule-Bound Card Sort</option>
+      </select>
+      <button id="addCardBtn">+ Card</button>
+      <button id="addLockBtn">+ Lock Zone</button>
+    </div>
+    <div class="toolbar-group">
+      <label for="policySelect" style="font-size:12px;color:var(--muted);">Policy:</label>
+      <select id="policySelect">
+        <option value="predicanvas" selected>PrediCanvas (Read-Tracked + Repair)</option>
+        <option value="turn_based">Turn-Based Block (JarvisHub-style)</option>
+        <option value="naive_async">Naive Async (No Checks)</option>
+        <option value="version_check">Version-Check OCC</option>
+        <option value="postcheck_occ">PostCheck-OCC (Ver + Post Rules)</option>
+        <option value="field_occ_rules">Field-Versions + Post-Rules</option>
+        <option value="bbox_lease">BBox-Lease (2D Overlap)</option>
+      </select>
+      <label for="latencyRange" style="font-size:12px;color:var(--muted);">Delay:</label>
+      <input id="latencyRange" type="range" min="0" max="4500" step="250" value="2250" style="width:90px;" />
+      <span id="latencyLabel" style="font-size:12px;font-weight:600;">2250ms</span>
+    </div>
+    <div class="toolbar-group" style="flex:1;min-width:260px;">
+      <label for="promptInput" style="position:absolute;left:-9999px;">Agent Instruction</label>
+      <input id="promptInput" type="text" value="Tidy flowchart layout cleanly" style="flex:1;" placeholder="Ask embedded agent (e.g. Tidy layout, Sort cards, Add review step)..." />
+      <button id="runAgentBtn" class="primary">Run Agent</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="lock-banner" id="lockBanner">Turn-Based Mode: Human edits blocked while agent thinks...</div>
+      <div class="ghost-bar" id="ghostBar">
+        <div style="font-weight:700;margin-bottom:4px;" id="ghostTitle">Ghost Preview (Plan Invalidated / Conflict)</div>
+        <div id="ghostReason" style="color:var(--muted);margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="expandRuleBtn" class="primary" style="display:none;" onclick="expandZoneLimit()">Expand Zone Limit (+1)</button>
+          <button id="approveAmbiguousBtn" class="primary" style="display:none;" onclick="resolveGhost('approve_ambiguous')">Approve Ambiguous Preview</button>
+          <button onclick="resolveGhost('discard')">Discard Ghost</button>
+        </div>
+      </div>
+      <div class="undo-toast" id="undoToast">
+        <span id="undoMsg">Agent committed with inline check badges</span>
+        <button onclick="triggerUndo()">Undo</button>
+      </div>
+      <svg id="board" viewBox="0 0 920 560">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#475569" />
+          </marker>
+          <marker id="ghostArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <g id="zonesLayer"></g>
+        <g id="edgesLayer"></g>
+        <g id="nodesLayer"></g>
+        <g id="ghostLayer"></g>
+        <g id="cursorLayer" class="agent-cursor" style="display:none;">
+          <circle cx="0" cy="0" r="18" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-dasharray="4 3" />
+          <circle cx="0" cy="0" r="5" fill="#2563eb" />
+          <rect x="10" y="-12" width="108" height="20" rx="6" fill="#1e293b" />
+          <text x="16" y="2" fill="#fff" font-size="10" font-weight="600" id="cursorLabel">Agent Thinking...</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card-box">
+        <h3>Selected Node Actions</h3>
+        <div id="selectedInfo" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Click any card/node to select, drag to move concurrently.</div>
+        <div class="swatches">
+          <span style="font-size:11px;color:var(--muted);">Recolor:</span>
+          <div class="swatch" style="background:#fef3c7" onclick="recolorSelected('#fef3c7')"></div>
+          <div class="swatch" style="background:#dbeafe" onclick="recolorSelected('#dbeafe')"></div>
+          <div class="swatch" style="background:#dcfce7" onclick="recolorSelected('#dcfce7')"></div>
+          <div class="swatch" style="background:#fce7f3" onclick="recolorSelected('#fce7f3')"></div>
+          <button id="deleteNodeBtn" class="danger" style="margin-left:auto;padding:4px 8px;">Delete</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Live Telemetry</h3>
+        <div class="metrics-grid">
+          <div class="metric"><div class="val" id="mBlocked">0 ms</div><div class="lbl">Human Blocked Time</div></div>
+          <div class="metric"><div class="val" id="mRoiSaved">0%</div><div class="lbl">ROI Payload Saved</div></div>
+          <div class="metric"><div class="val" id="mGoal">100%</div><div class="lbl">Last Goal Placed</div></div>
+          <div class="metric"><div class="val" id="mStatus">Ready</div><div class="lbl">Last Commit Route</div></div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>1-Click Thesis Traps</h3>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button onclick="runCompatibleTrap()">Test Overlapping-Compatible (Recolor)</button>
+          <button onclick="runInZoneRepairTrap()">Test In-Zone Obstacle (True Repair)</button>
+          <button onclick="runDisjointTrap()">Test Disjoint-Breaking (Full MAX_CARDS)</button>
+        </div>
+      </div>
+
+      <div class="card-box" style="flex:1;display:flex;flex-direction:column;min-height:140px;">
+        <h3>Commit Audit Log</h3>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    let appState = null;
+    let selectedId = null;
+    let dragState = null;
+    let readSetNodes = new Set();
+
+    const svg = document.getElementById("board");
+    const zonesLayer = document.getElementById("zonesLayer");
+    const edgesLayer = document.getElementById("edgesLayer");
+    const nodesLayer = document.getElementById("nodesLayer");
+    const ghostLayer = document.getElementById("ghostLayer");
+    const cursorLayer = document.getElementById("cursorLayer");
+
+    document.getElementById("latencyRange").oninput = (e) => {
+      document.getElementById("latencyLabel").textContent = e.target.value + "ms";
+    };
+    document.getElementById("presetSelect").onchange = async (e) => {
+      const promptMap = {
+        flowchart: "Tidy flowchart layout cleanly",
+        sorting: "Sort cards into Priority Cluster",
+      };
+      document.getElementById("promptInput").value = promptMap[e.target.value] || "";
+      await fetch(`/api/preset/${e.target.value}`, { method: "POST" });
+    };
+    document.getElementById("addCardBtn").onclick = async () => {
+      const id = "u_" + Math.floor(Math.random() * 900 + 100);
+      await sendOp("add_node", id, { kind: "card", label: "New Idea " + id.slice(-2), x: 60 + Math.random()*120, y: 360, color: "#f1f5f9" });
+    };
+    document.getElementById("addLockBtn").onclick = async () => {
+      const id = "z_" + Math.floor(Math.random() * 900 + 100);
+      await sendOp("add_zone", id, { kind: "LOCK_REGION", label: "LOCK_REGION: Protected", x: 300, y: 180, w: 220, h: 140 });
+    };
+    document.getElementById("deleteNodeBtn").onclick = async () => {
+      if (!selectedId) return;
+      await sendOp("delete_node", selectedId, {});
+      selectedId = null;
+      render();
+    };
+    document.getElementById("runAgentBtn").onclick = () => triggerAgent();
+
+    async function sendOp(op, target_id, params) {
+      const res = await fetch("/api/op", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ op, target_id, actor: "human", params }),
+      });
+      const data = await res.json();
+      if (data.blocked) {
+        document.getElementById("lockBanner").style.display = "block";
+      }
+      applySync(data);
+    }
+
+    async function triggerAgent(overrideInstruction) {
+      const instruction = overrideInstruction || document.getElementById("promptInput").value;
+      const policy = document.getElementById("policySelect").value;
+      const latency_ms = parseInt(document.getElementById("latencyRange").value, 10);
+      const res = await fetch("/api/agent/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          instruction,
+          selected_ids: selectedId ? [selectedId] : [],
+          policy,
+          latency_ms,
+        }),
+      });
+      const data = await res.json();
+      if (data.outcome) {
+        if (["applied", "repaired_applied", "partial"].includes(data.outcome.status)) {
+          showUndoToast(data.outcome.reason);
+        }
+      }
+      applySync(data);
+    }
+
+    async function recolorSelected(color) {
+      if (!selectedId) return;
+      await sendOp("recolor_node", selectedId, { color });
+    }
+
+    async function resolveGhost(action) {
+      const res = await fetch("/api/ghost/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      applySync(await res.json());
+    }
+
+    async function triggerUndo() {
+      const res = await fetch("/api/undo", { method: "POST" });
+      document.getElementById("undoToast").style.display = "none";
+      applySync(await res.json());
+    }
+
+    function showUndoToast(msg) {
+      const t = document.getElementById("undoToast");
+      document.getElementById("undoMsg").textContent = msg;
+      t.style.display = "flex";
+      setTimeout(() => { t.style.display = "none"; }, 5500);
+    }
+
+    async function expandZoneLimit() {
+      const pg = appState?.pending_ghost;
+      const zid = pg?.target_zone_id;
+      if (!zid) return;
+      const delta = pg?.needed_delta || 1;
+      const res = await fetch("/api/ghost/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "relax_rule", zone_id: zid, delta }),
+      });
+      applySync(await res.json());
+    }
+
+    async function runCompatibleTrap() {
+      document.getElementById("presetSelect").value = "flowchart";
+      await fetch("/api/preset/flowchart", { method: "POST" });
+      document.getElementById("promptInput").value = "Tidy flowchart layout cleanly";
+      const agentPromise = triggerAgent("Tidy flowchart layout cleanly");
+      setTimeout(() => { sendOp("recolor_node", "n2", { color: "#fde68a" }); }, 450);
+      await agentPromise;
+    }
+
+    async function runInZoneRepairTrap() {
+      document.getElementById("presetSelect").value = "sorting";
+      await fetch("/api/preset/sorting", { method: "POST" });
+      document.getElementById("promptInput").value = "Sort cards into Priority Cluster";
+      const agentPromise = triggerAgent("Sort cards into Priority Cluster");
+      // Place 1 urgent card right at c2's initial target slot inside Priority Cluster (2/3 full -> c2 repairs in-zone, c3 skipped -> partial)
+      setTimeout(async () => {
+        await sendOp("add_node", "u_slot", { kind: "card", label: "Human Obstacle", x: 562, y: 108, color: "#fee2e2" });
+      }, 450);
+      await agentPromise;
+    }
+
+    async function runDisjointTrap() {
+      document.getElementById("presetSelect").value = "sorting";
+      await fetch("/api/preset/sorting", { method: "POST" });
+      document.getElementById("promptInput").value = "Sort cards into Priority Cluster";
+      const agentPromise = triggerAgent("Sort cards into Priority Cluster");
+      // Fill remaining 2 slots inside Priority Cluster (3/3 full -> escalates cleanly, 0 cards evicted!)
+      setTimeout(async () => {
+        await sendOp("add_node", "u_trap1", { kind: "card", label: "Human Urgent 1", x: 562, y: 240, color: "#fee2e2" });
+        await sendOp("add_node", "u_trap2", { kind: "card", label: "Human Urgent 2", x: 385, y: 240, color: "#fee2e2" });
+      }, 450);
+      await agentPromise;
+    }
+
+    function applySync(data) {
+      if (!data || !data.canvas) return;
+      appState = data;
+      if (!data.agent_busy) {
+        readSetNodes.clear();
+        cursorLayer.style.display = "none";
+      }
+      document.getElementById("lockBanner").style.display = data.turn_based_locked ? "block" : "none";
+      const gbar = document.getElementById("ghostBar");
+      if (data.pending_ghost) {
+        gbar.style.display = "block";
+        document.getElementById("ghostTitle").textContent = data.pending_ghost.is_partial
+          ? "Partial Apply (Overflow Cards Untouched)"
+          : "Ghost Preview (Plan Invalidated — Zero Eviction)";
+        document.getElementById("ghostReason").textContent = data.pending_ghost.reason;
+        const expandBtn = document.getElementById("expandRuleBtn");
+        const approveBtn = document.getElementById("approveAmbiguousBtn");
+        if (data.pending_ghost.target_zone_id) {
+          const d = data.pending_ghost.needed_delta || 1;
+          expandBtn.textContent = `Expand Zone Limit (+${d}) & Apply`;
+          expandBtn.style.display = "inline-block";
+          approveBtn.style.display = "none";
+        } else {
+          expandBtn.style.display = "none";
+          approveBtn.style.display = data.pending_ghost.ambiguous_only ? "inline-block" : "none";
+        }
+      } else {
+        gbar.style.display = "none";
+      }
+      document.getElementById("mBlocked").textContent = `${Math.round(data.total_blocked_ms || 0)} ms`;
+      document.getElementById("mRoiSaved").textContent = `${data.roi_stats?.reduction_pct ?? 0}%`;
+      const last = (data.commit_log || []).slice(-1)[0];
+      if (last && last.planned_count !== undefined) {
+        const committed = (last.status === "ghost_escalated" || last.status === "aborted") ? 0 : (last.committed_count ?? 0);
+        const pct = last.planned_count > 0 ? Math.round((committed / last.planned_count) * 100) : 100;
+        document.getElementById("mGoal").textContent = `${pct}% (${committed}/${last.planned_count})`;
+        document.getElementById("mStatus").textContent = last.status;
+      } else if (!last) {
+        document.getElementById("mGoal").textContent = "—";
+        document.getElementById("mStatus").textContent = "Ready";
+      }
+      renderLogs(data.commit_log || []);
+      render();
+    }
+
+    function renderLogs(logs) {
+      const list = document.getElementById("logList");
+      list.innerHTML = "";
+      for (const item of [...logs].reverse()) {
+        const div = document.createElement("div");
+        const cls = item.status === "partial" ? "repaired_applied" : item.status;
+        div.className = `log-item ${cls}`;
+        div.innerHTML = `<div><b>[${item.policy}] ${item.status}</b> (${item.elapsed_ms ?? 0}ms)</div><div style="color:#475569">${item.reason}</div>`;
+        list.appendChild(div);
+      }
+    }
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function render() {
+      if (!appState) return;
+      const { nodes, edges, zones } = appState.canvas;
+      zonesLayer.innerHTML = "";
+      edgesLayer.innerHTML = "";
+      nodesLayer.innerHTML = "";
+      ghostLayer.innerHTML = "";
+
+      // Zones (stagger label alignment by rule kind so nested zones never crowd)
+      for (const z of Object.values(zones)) {
+        const stroke = z.kind === "LOCK_REGION" ? "#dc2626" : (z.kind === "MAX_CARDS" ? "#d97706" : "#2563eb");
+        const fill = z.kind === "LOCK_REGION" ? "rgba(254,226,226,0.35)" : (z.kind === "MAX_CARDS" ? "rgba(254,243,199,0.28)" : "rgba(219,234,254,0.22)");
+        zonesLayer.appendChild(svgEl("rect", { x: z.x, y: z.y, width: z.w, height: z.h, rx: 12, fill, stroke, "stroke-dasharray": "6 4", "stroke-width": 1.6 }));
+        const alignRight = z.kind === "NO_OVERLAP";
+        const lbl = svgEl("text", {
+          x: alignRight ? (z.x + z.w - 12) : (z.x + 12),
+          y: z.y + 18,
+          fill: stroke,
+          "font-size": 11,
+          "font-weight": 700,
+          "text-anchor": alignRight ? "end" : "start",
+        });
+        lbl.textContent = z.label;
+        zonesLayer.appendChild(lbl);
+      }
+
+      // Edges (anchor near boundary of source/destination boxes so arrowheads stay visible)
+      for (const e of Object.values(edges)) {
+        const s = nodes[e.src], d = nodes[e.dst];
+        if (!s || !d) continue;
+        const sx = s.x + s.w / 2, sy = s.y + s.h / 2;
+        const dx = d.x + d.w / 2, dy = d.y + d.h / 2;
+        const vx = dx - sx, vy = dy - sy;
+        const dist = Math.hypot(vx, vy) || 1;
+        const trimTarget = (Math.abs(vx) * d.h > Math.abs(vy) * d.w)
+          ? (d.w / 2 + 4) / Math.max(Math.abs(vx / dist), 0.01)
+          : (d.h / 2 + 4) / Math.max(Math.abs(vy / dist), 0.01);
+        const ex = dx - (vx / dist) * Math.min(trimTarget, dist * 0.45);
+        const ey = dy - (vy / dist) * Math.min(trimTarget, dist * 0.45);
+        edgesLayer.appendChild(svgEl("line", { x1: sx, y1: sy, x2: ex, y2: ey, stroke: "#475569", "stroke-width": 2, "marker-end": "url(#arrow)" }));
+      }
+
+      // Nodes
+      for (const n of Object.values(nodes)) {
+        const g = svgEl("g", { transform: `translate(${n.x},${n.y})`, style: "cursor:grab;" });
+        const inReadSet = readSetNodes.has(n.id);
+        const isSel = selectedId === n.id;
+        g.appendChild(svgEl("rect", {
+          x: 0, y: 0, width: n.w, height: n.h, rx: 10,
+          fill: n.color,
+          stroke: isSel ? "#2563eb" : (inReadSet ? "#f59e0b" : "#94a3b8"),
+          "stroke-width": isSel ? 2.6 : (inReadSet ? 2.2 : 1.3),
+        }));
+        const title = svgEl("text", { x: 12, y: 26, fill: "#0f172a", "font-size": 12, "font-weight": 700 });
+        title.textContent = n.label;
+        g.appendChild(title);
+        const meta = svgEl("text", { x: 12, y: 45, fill: "#64748b", "font-size": 10 });
+        meta.textContent = `${n.id} · v${n.version} (geom v${n.field_versions?.geometry ?? 1})`;
+        g.appendChild(meta);
+
+        if (n.check_badge) {
+          const ok = n.check_badge === "CHECK_PASS" || n.check_badge === "VER_OK" || n.check_badge === "BBOX_OK";
+          const rep = n.check_badge === "CHECK_REPAIRED" || n.check_badge === "CHECK_PARTIAL";
+          const bg = ok ? "#16a34a" : (rep ? "#d97706" : "#dc2626");
+          g.appendChild(svgEl("rect", { x: 10, y: n.h - 22, width: 112, height: 16, rx: 6, fill: bg }));
+          const btxt = svgEl("text", { x: 16, y: n.h - 10, fill: "#fff", "font-size": 9.5, "font-weight": 700 });
+          btxt.textContent = n.check_badge;
+          g.appendChild(btxt);
+        }
+
+        g.onmousedown = (ev) => {
+          ev.stopPropagation();
+          selectedId = n.id;
+          document.getElementById("selectedInfo").textContent = `Selected: ${n.label} (${n.id}, v${n.version})`;
+          const pt = getSvgPoint(ev);
+          dragState = { id: n.id, offsetX: pt.x - n.x, offsetY: pt.y - n.y };
+          render();
+        };
+        nodesLayer.appendChild(g);
+      }
+
+      // Pending Ghost Overlays
+      if (appState.pending_ghost) {
+        for (const op of appState.pending_ghost.ops) {
+          if (op.op === "move_node" || op.op === "add_node") {
+            const orig = nodes[op.target_id];
+            const gx = op.params.x, gy = op.params.y;
+            const gw = op.params.w || (orig ? orig.w : 150), gh = op.params.h || (orig ? orig.h : 76);
+            ghostLayer.appendChild(svgEl("rect", {
+              x: gx, y: gy, width: gw, height: gh, rx: 10,
+              fill: "rgba(37,99,235,0.12)", stroke: "#2563eb", "stroke-dasharray": "5 4", "stroke-width": 2,
+            }));
+            const gl = svgEl("text", { x: gx + 10, y: gy + 24, fill: "#1d4ed8", "font-size": 11, "font-weight": 700 });
+            gl.textContent = `Ghost: ${op.params.label || op.target_id}`;
+            ghostLayer.appendChild(gl);
+          }
+        }
+      }
+    }
+
+    function getSvgPoint(ev) {
+      const pt = svg.createSVGPoint();
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    svg.onmousemove = (ev) => {
+      if (!dragState || !appState || appState.turn_based_locked) return;
+      const pt = getSvgPoint(ev);
+      const n = appState.canvas.nodes[dragState.id];
+      if (!n) return;
+      n.x = Math.max(10, Math.min(760, pt.x - dragState.offsetX));
+      n.y = Math.max(10, Math.min(470, pt.y - dragState.offsetY));
+      render();
+    };
+    window.onmouseup = async () => {
+      if (!dragState) return;
+      const dragged = dragState;
+      dragState = null;
+      const n = appState.canvas.nodes[dragged.id];
+      if (n) {
+        await sendOp("move_node", n.id, { x: Math.round(n.x), y: Math.round(n.y) });
+      }
+    };
+
+    function connectWs() {
+      const ws = new WebSocket(`ws://${location.host}/ws`);
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "agent_thinking") {
+          readSetNodes = new Set(msg.read_set_nodes || []);
+          cursorLayer.style.display = "block";
+          cursorLayer.setAttribute("transform", `translate(${msg.gaze_xy[0]},${msg.gaze_xy[1]})`);
+          document.getElementById("cursorLabel").textContent = `Agent (${msg.policy})...`;
+          document.getElementById("lockBanner").style.display = msg.turn_based_locked ? "block" : "none";
+          render();
+        } else {
+          applySync(msg);
+        }
+      };
+      ws.onclose = () => setTimeout(connectWs, 1000);
+    }
+
+    fetch("/api/state").then(r => r.json()).then(applySync);
+    connectWs();
+  </script>
+</body>
+</html>

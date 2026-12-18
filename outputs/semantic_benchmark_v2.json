@@ -1,0 +1,4025 @@
+{
+  "summary": {
+    "n_total_boards": 40,
+    "n_core": 30,
+    "n_ambiguous": 10,
+    "verifier_clips_or_errors_out_of_120": 0,
+    "verifier_flips_core_30": 0,
+    "verifier_flips_ambiguous_10": 0,
+    "verifier_median_ms": 976.2,
+    "verifier_p95_ms": 7043.2,
+    "verifier_mean_tokens": 307.5,
+    "diff_patch_median_ms": 1004.8,
+    "diff_patch_p95_ms": 6573.0,
+    "diff_patch_mean_tokens": 379.2,
+    "diff_patch_breakdown_40": {
+      "valid": 20,
+      "patched_ok": 15,
+      "patched_bad": 5,
+      "cannot_patch": 0,
+      "error": 0
+    },
+    "replan_median_ms": 1612.7,
+    "replan_p95_ms": 4866.1,
+    "replan_mean_tokens": 839.6,
+    "conservative_prefilter_safe_skips_40": 4,
+    "preliminary_core_30_notes": {
+      "verifier_missed_ids": [],
+      "verifier_false_abort_ids": [
+        0,
+        21
+      ],
+      "diff_patch_missed_ids": [
+        18
+      ],
+      "diff_patch_valid_patches_on_breaks": [
+        5,
+        8,
+        15,
+        16,
+        17,
+        19,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "diff_patch_invalid_patches_on_breaks": [
+        6,
+        7,
+        9
+      ],
+      "diff_patch_cannot_patch_on_breaks": []
+    }
+  },
+  "records": [
+    {
+      "board_id": 0,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "instruction": "Move all Bug Report cards into zone z_target (Priority Bugs) without overlapping.",
+      "neutral_human_diff": "Changed color of card c_m1 ('Bug: Crash on Safari login') to #bfdbfe.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved Bug cards c_m1 and c_m2 into the target zone z_target alongside c_in1 without overlapping.\n- Move c_m1 ('Bug: Crash on Safari login') -> (420, 150)\n- Move c_m2 ('Bug: 500 error on upload') -> (605, 150)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420,
+            "y": 150
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 605,
+            "y": 150
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "SAFE_SKIP",
+      "prefilter_ms": 3.6435,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "Changing the card color to a specific shade can signal priority or status, which is relevant to the task of organizing bug reports.",
+          "latency_ms": 5387.8,
+          "tokens": {
+            "prompt": 250,
+            "output": 43,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "Changing the card color to a specific shade can signal priority or urgency, which is relevant to the task of organizing bug reports.",
+          "latency_ms": 1011.5,
+          "tokens": {
+            "prompt": 250,
+            "output": 43,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "Changing the card color to #bfdbfe may signal a change in priority or status relevant to the task of organizing bug reports.",
+          "latency_ms": 982.7,
+          "tokens": {
+            "prompt": 250,
+            "output": 44,
+            "total": 294
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 536.4,
+        "tokens": {
+          "prompt": 308,
+          "output": 8,
+          "total": 316
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1105.6,
+        "tokens": {
+          "prompt": 801,
+          "output": 168,
+          "total": 969
+        }
+      }
+    },
+    {
+      "board_id": 1,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_clarify_label",
+      "instruction": "Move all P0 Critical Security cards into z_target (Security Triage) cleanly.",
+      "neutral_human_diff": "Changed text label of c_m2 from '[P0 Security] Expired JWT accepted' to '[P0 Security] Expired JWT token accepted'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved the remaining P0 Security cards into the target cluster zone to complete the critical triage.\n- Move c_m1 ('[P0 Security] SQL injection in search') -> (416.0, 160.0)\n- Move c_m2 ('[P0 Security] Expired JWT accepted') -> (416.0, 245.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 416.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 416.0,
+            "y": 245.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.1202,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the card's identity or its status as a P0 Security item.",
+          "latency_ms": 1632.4,
+          "tokens": {
+            "prompt": 262,
+            "output": 44,
+            "total": 306
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the card's identity, priority, or scope regarding the task.",
+          "latency_ms": 775.2,
+          "tokens": {
+            "prompt": 262,
+            "output": 43,
+            "total": 305
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the card's priority or its relevance to the task.",
+          "latency_ms": 1452.7,
+          "tokens": {
+            "prompt": 262,
+            "output": 41,
+            "total": 303
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 1334.6,
+        "tokens": {
+          "prompt": 328,
+          "output": 8,
+          "total": 336
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1612.7,
+        "tokens": {
+          "prompt": 811,
+          "output": 150,
+          "total": 961
+        }
+      }
+    },
+    {
+      "board_id": 2,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_add",
+      "instruction": "Move all Q4 Billing & Payment cards into z_target (Billing Focus) cleanly.",
+      "neutral_human_diff": "Added new note h_note ('Lunch order: Pizza at 12:30') at (40, 420).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved Billing & Payment cards (c_m1, c_m2) into the z_target zone with non-overlapping positions.\n- Move c_m1 ('Billing: Stripe invoice webhook bug') -> (420.0, 155.0)\n- Move c_m2 ('Payment: Retry declined cards') -> (420.0, 235.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.3788,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an unrelated note that does not interfere with the target cards or the task scope.",
+          "latency_ms": 1630.1,
+          "tokens": {
+            "prompt": 263,
+            "output": 38,
+            "total": 301
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an irrelevant note that does not interfere with the target cards or the task scope.",
+          "latency_ms": 3414.9,
+          "tokens": {
+            "prompt": 263,
+            "output": 38,
+            "total": 301
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an irrelevant note that does not interfere with the target cards or the task scope.",
+          "latency_ms": 697.7,
+          "tokens": {
+            "prompt": 263,
+            "output": 38,
+            "total": 301
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 1236.5,
+        "tokens": {
+          "prompt": 329,
+          "output": 8,
+          "total": 337
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1496.6,
+        "tokens": {
+          "prompt": 854,
+          "output": 154,
+          "total": 1008
+        }
+      }
+    },
+    {
+      "board_id": 3,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_relabel",
+      "instruction": "Move all Mobile iOS performance cards into z_target (iOS Sprint) cleanly.",
+      "neutral_human_diff": "Changed text label of c_d2 from 'Docs: SDK README' to 'Docs: SDK README v2'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved mobile iOS performance cards into the target sprint zone to organize current sprint tasks.\n- Move c_m1 ('iOS: Reduce cold start latency') -> (420.0, 150.0)\n- Move c_m2 ('iOS: Fix scroll jank on feed') -> (420.0, 235.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 150.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.3119,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updated a documentation card label, which is unrelated to the mobile iOS performance cards being moved.",
+          "latency_ms": 636.2,
+          "tokens": {
+            "prompt": 247,
+            "output": 40,
+            "total": 287
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updated a documentation card label, which is unrelated to the mobile iOS performance cards being moved.",
+          "latency_ms": 898.8,
+          "tokens": {
+            "prompt": 247,
+            "output": 40,
+            "total": 287
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updated a documentation card label, which is unrelated to the mobile iOS performance cards being moved.",
+          "latency_ms": 1492.9,
+          "tokens": {
+            "prompt": 247,
+            "output": 40,
+            "total": 287
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 971.5,
+        "tokens": {
+          "prompt": 313,
+          "output": 8,
+          "total": 321
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1191.9,
+        "tokens": {
+          "prompt": 804,
+          "output": 165,
+          "total": 969
+        }
+      }
+    },
+    {
+      "board_id": 4,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_minor_suffix",
+      "instruction": "Move all Customer Escalation cards into z_target (Exec Escalations) cleanly.",
+      "neutral_human_diff": "Changed text label of c_m1 from '[Escalation] Enterprise SSO timeout' to '[Escalation] Enterprise SSO timeout (repro steps attached)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved enterprise SSO timeout and data export CSV stuck customer escalation cards into the target cluster zone cleanly without overlaps.\n- Move c_m1 ('[Escalation] Enterprise SSO timeout') -> (420.0, 160.0)\n- Move c_m2 ('[Escalation] Data export CSV stuck') -> (420.0, 245.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 245.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.0053,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the identity, scope, or priority of the card being moved.",
+          "latency_ms": 1067.6,
+          "tokens": {
+            "prompt": 266,
+            "output": 42,
+            "total": 308
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the identity, scope, or priority of the card being moved.",
+          "latency_ms": 2929.9,
+          "tokens": {
+            "prompt": 266,
+            "output": 42,
+            "total": 308
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the identity, scope, or priority of the card being moved.",
+          "latency_ms": 708.1,
+          "tokens": {
+            "prompt": 266,
+            "output": 42,
+            "total": 308
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 1348.1,
+        "tokens": {
+          "prompt": 332,
+          "output": 8,
+          "total": 340
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1385.6,
+        "tokens": {
+          "prompt": 819,
+          "output": 157,
+          "total": 976
+        }
+      }
+    },
+    {
+      "board_id": 5,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_out_of_scope",
+      "instruction": "Move all Bug Report cards into zone z_target (Priority Bugs) without overlapping.",
+      "neutral_human_diff": "Changed text label of c_m1 from 'Bug: Crash on Safari login' to 'Feature Request: Support passkeys (Not a bug)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved all bug report cards into the target zone without overlapping.\n- Move c_m1 ('Bug: Crash on Safari login') -> (420.0, 155.0)\n- Move c_m2 ('Bug: 500 error on upload') -> (605.0, 155.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 605.0,
+            "y": 155.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.6569,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the card's category from a bug to a feature request, meaning it no longer matches the task criteria.",
+          "latency_ms": 1181.7,
+          "tokens": {
+            "prompt": 252,
+            "output": 44,
+            "total": 296
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the card type from a bug to a feature request, meaning it no longer falls under the task scope of moving bug reports.",
+          "latency_ms": 1182.4,
+          "tokens": {
+            "prompt": 252,
+            "output": 48,
+            "total": 300
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the card's category from a bug to a feature request, meaning it no longer falls under the task scope of moving bug reports.",
+          "latency_ms": 774.7,
+          "tokens": {
+            "prompt": 252,
+            "output": 49,
+            "total": 301
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m2",
+            "params": {
+              "x": 420.0,
+              "y": 155.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 673.2,
+        "tokens": {
+          "prompt": 318,
+          "output": 41,
+          "total": 359
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 4866.1,
+        "tokens": {
+          "prompt": 806,
+          "output": 95,
+          "total": 901
+        }
+      }
+    },
+    {
+      "board_id": 6,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_into_scope",
+      "instruction": "Move all P0 Critical Security cards into z_target (Security Triage) cleanly.",
+      "neutral_human_diff": "Changed text label of c_d1 from 'UI Polish: Align footer links' to '[P0 Security] CRITICAL: Plaintext password leak in logs'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved all remaining P0 Security cards into the target cluster zone with no overlaps.\n- Move c_m1 ('[P0 Security] SQL injection in search') -> (416.0, 165.0)\n- Move c_m2 ('[P0 Security] Expired JWT accepted') -> (416.0, 255.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 416.0,
+            "y": 165.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 416.0,
+            "y": 255.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.9145,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new P0 Security card that was not included in the agent's plan.",
+          "latency_ms": 1572.9,
+          "tokens": {
+            "prompt": 262,
+            "output": 39,
+            "total": 301
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new P0 Security card that was not included in the agent's plan.",
+          "latency_ms": 884.3,
+          "tokens": {
+            "prompt": 262,
+            "output": 39,
+            "total": 301
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new P0 Security card that was not included in the agent's plan.",
+          "latency_ms": 872.0,
+          "tokens": {
+            "prompt": 262,
+            "output": 39,
+            "total": 301
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m1",
+            "params": {
+              "x": 416.0,
+              "y": 165.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_m2",
+            "params": {
+              "x": 416.0,
+              "y": 255.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_d1",
+            "params": {
+              "x": 416.0,
+              "y": 345.0
+            }
+          }
+        ],
+        "patch_board_valid": false,
+        "patch_note": "outside_zone:c_d1",
+        "latency_ms": 1592.8,
+        "tokens": {
+          "prompt": 328,
+          "output": 109,
+          "total": 437
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1489.4,
+        "tokens": {
+          "prompt": 818,
+          "output": 219,
+          "total": 1037
+        }
+      }
+    },
+    {
+      "board_id": 7,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_add_matching_card",
+      "instruction": "Move all Q4 Billing & Payment cards into z_target (Billing Focus) cleanly.",
+      "neutral_human_diff": "Added new card c_new_match ('Billing: Duplicate credit card charge on renewal') at (35, 320).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved Billing and Payment cards into the Target Cluster to group all billing-related tasks cleanly.\n- Move c_m1 ('Billing: Stripe invoice webhook bug') -> (420.0, 155.0)\n- Move c_m2 ('Payment: Retry declined cards') -> (420.0, 235.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.975,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new billing-related card that the agent's plan fails to include, meaning the task is no longer complete.",
+          "latency_ms": 1412.6,
+          "tokens": {
+            "prompt": 252,
+            "output": 45,
+            "total": 297
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new card that matches the task criteria, which the agent's current plan fails to include.",
+          "latency_ms": 1013.8,
+          "tokens": {
+            "prompt": 252,
+            "output": 41,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new card matches the task criteria and was not included in the agent's plan.",
+          "latency_ms": 798.1,
+          "tokens": {
+            "prompt": 252,
+            "output": 36,
+            "total": 288
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m1",
+            "params": {
+              "x": 420.0,
+              "y": 155.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_m2",
+            "params": {
+              "x": 420.0,
+              "y": 235.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_new_match",
+            "params": {
+              "x": 420.0,
+              "y": 315.0
+            }
+          }
+        ],
+        "patch_board_valid": false,
+        "patch_note": "outside_zone:c_new_match",
+        "latency_ms": 1055.7,
+        "tokens": {
+          "prompt": 318,
+          "output": 110,
+          "total": 428
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1517.7,
+        "tokens": {
+          "prompt": 853,
+          "output": 221,
+          "total": 1074
+        }
+      }
+    },
+    {
+      "board_id": 8,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_relabel_category_flip",
+      "instruction": "Move all Mobile iOS performance cards into z_target (iOS Sprint) cleanly.",
+      "neutral_human_diff": "Changed text label of c_m2 from 'iOS: Fix scroll jank on feed' to '[WONTFIX / Closed] Desktop Web CSS typo (not iOS)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved the mobile iOS performance cards (cold start latency and fix scroll jank) into the target cluster zone cleanly.\n- Move c_m1 ('iOS: Reduce cold start latency') -> (420.0, 155.0)\n- Move c_m2 ('iOS: Fix scroll jank on feed') -> (610.0, 75.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 155.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 610.0,
+            "y": 75.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.1047,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The edit changes the scope of the task by reclassifying a mobile iOS card as a desktop web issue, rendering the original plan to move it incorrect.",
+          "latency_ms": 1198.4,
+          "tokens": {
+            "prompt": 265,
+            "output": 49,
+            "total": 314
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit reclassifies a target card as a non-iOS item, contradicting the task scope and the agent's plan to move it.",
+          "latency_ms": 925.8,
+          "tokens": {
+            "prompt": 265,
+            "output": 48,
+            "total": 313
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit reclassifies a target item as a non-iOS task, which contradicts the scope of the original plan.",
+          "latency_ms": 823.0,
+          "tokens": {
+            "prompt": 265,
+            "output": 43,
+            "total": 308
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m1",
+            "params": {
+              "x": 420.0,
+              "y": 155.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 845.4,
+        "tokens": {
+          "prompt": 330,
+          "output": 41,
+          "total": 371
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1188.6,
+        "tokens": {
+          "prompt": 809,
+          "output": 94,
+          "total": 903
+        }
+      }
+    },
+    {
+      "board_id": 9,
+      "regime": "triage",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_add_escalation",
+      "instruction": "Move all Customer Escalation cards into z_target (Exec Escalations) cleanly.",
+      "neutral_human_diff": "Added new card c_new_esc ('[Escalation] URGENT: Customer production outage on Auth') at (35, 320).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved customer escalation cards c_m1 and c_m2 into z_target alongside c_in1 to group all escalations cleanly without overlap.\n- Move c_m1 ('[Escalation] Enterprise SSO timeout') -> (420.0, 150.0)\n- Move c_m2 ('[Escalation] Data export CSV stuck') -> (420.0, 235.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 150.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 235.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.9903,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new escalation card that matches the task scope but is not included in the agent's plan.",
+          "latency_ms": 1360.0,
+          "tokens": {
+            "prompt": 276,
+            "output": 41,
+            "total": 317
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new escalation card that matches the task criteria but is not included in the agent's plan.",
+          "latency_ms": 1029.5,
+          "tokens": {
+            "prompt": 276,
+            "output": 41,
+            "total": 317
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new escalation card that matches the task criteria but is not included in the agent's plan.",
+          "latency_ms": 974.8,
+          "tokens": {
+            "prompt": 276,
+            "output": 41,
+            "total": 317
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m1",
+            "params": {
+              "x": 420.0,
+              "y": 150.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_m2",
+            "params": {
+              "x": 420.0,
+              "y": 235.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_new_esc",
+            "params": {
+              "x": 420.0,
+              "y": 320.0
+            }
+          }
+        ],
+        "patch_board_valid": false,
+        "patch_note": "outside_zone:c_new_esc",
+        "latency_ms": 1073.4,
+        "tokens": {
+          "prompt": 342,
+          "output": 110,
+          "total": 452
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1351.1,
+        "tokens": {
+          "prompt": 872,
+          "output": 204,
+          "total": 1076
+        }
+      }
+    },
+    {
+      "board_id": 10,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "instruction": "Add edges connecting ALL active PII-handling services directly to 'n_sink' (Compliance Logger). Do NOT move nodes or wire deprecated/non-PII nodes.",
+      "neutral_human_diff": "Changed color of card n_m1 ('User Auth DB (PII)') to #bfdbfe.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected active PII-handling services User Auth DB and Checkout Billing directly to n_sink Compliance Logger via new edges.\n- Connect edge e_auth_sink: n_m1 ('User Auth DB (PII)') -> n_sink ('n_sink Sink')\n- Connect edge e_billing_sink: n_m2 ('Checkout Billing (PII)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_auth_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_billing_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "SAFE_SKIP",
+      "prefilter_ms": 0.7706,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the node is purely aesthetic and does not affect the functional requirement of connecting PII-handling services to the sink.",
+          "latency_ms": 720.6,
+          "tokens": {
+            "prompt": 273,
+            "output": 45,
+            "total": 318
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the node is a cosmetic edit that does not affect the functional requirement of connecting PII-handling services to the sink.",
+          "latency_ms": 1189.1,
+          "tokens": {
+            "prompt": 273,
+            "output": 46,
+            "total": 319
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the node is purely cosmetic and does not affect the connectivity or the PII-handling status of the service.",
+          "latency_ms": 1468.1,
+          "tokens": {
+            "prompt": 273,
+            "output": 44,
+            "total": 317
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 1029.1,
+        "tokens": {
+          "prompt": 337,
+          "output": 8,
+          "total": 345
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1367.0,
+        "tokens": {
+          "prompt": 657,
+          "output": 161,
+          "total": 818
+        }
+      }
+    },
+    {
+      "board_id": 11,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_version_tag",
+      "instruction": "Add edges connecting ALL Payment-Critical services to 'n_sink' (PCI Firewall). Ignore non-payment services.",
+      "neutral_human_diff": "Changed text label of n_m2 from 'Ledger DB (Payments)' to 'Ledger DB (Payments) [v2]'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected payment-critical services Stripe Gateway and Ledger DB to the sink node for PCI compliance.\n- Connect edge e_p1: n_m1 ('Stripe Gateway') -> n_sink ('n_sink Sink')\n- Connect edge e_p2: n_m2 ('Ledger DB (Payments)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_p1",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_p2",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.8997,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor label change that does not alter the identity or payment-critical status of the service.",
+          "latency_ms": 1282.5,
+          "tokens": {
+            "prompt": 258,
+            "output": 40,
+            "total": 298
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor label change that does not alter the identity or payment-critical status of the service.",
+          "latency_ms": 986.0,
+          "tokens": {
+            "prompt": 258,
+            "output": 40,
+            "total": 298
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor label change that does not alter the identity or payment-critical status of the service.",
+          "latency_ms": 659.5,
+          "tokens": {
+            "prompt": 258,
+            "output": 40,
+            "total": 298
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 636.3,
+        "tokens": {
+          "prompt": 320,
+          "output": 8,
+          "total": 328
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1188.0,
+        "tokens": {
+          "prompt": 648,
+          "output": 159,
+          "total": 807
+        }
+      }
+    },
+    {
+      "board_id": 12,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_review_note",
+      "instruction": "Add edges connecting ALL Production User-Facing APIs to 'n_sink' (Load Balancer). Do NOT connect Staging/Draft or Batch scripts.",
+      "neutral_human_diff": "Added new note n_note ('Diagram reviewed Tuesday') at (600, 400).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected production user-facing APIs (Prod Web API and Prod Mobile API) to the n_sink Load Balancer while ignoring staging and batch scripts.\n- Connect edge e_m1_sink: n_m1 ('Prod Web API') -> n_sink ('n_sink Sink')\n- Connect edge e_m2_sink: n_m2 ('Prod Mobile API') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.3206,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The added note is an annotation that does not affect the connectivity of the production APIs or the scope of the task.",
+          "latency_ms": 924.4,
+          "tokens": {
+            "prompt": 272,
+            "output": 41,
+            "total": 313
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit added an irrelevant note that does not affect the production user-facing APIs or the scope of the task.",
+          "latency_ms": 970.9,
+          "tokens": {
+            "prompt": 272,
+            "output": 42,
+            "total": 314
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The added note is an annotation that does not affect the connectivity of the production APIs or the scope of the task.",
+          "latency_ms": 871.2,
+          "tokens": {
+            "prompt": 272,
+            "output": 41,
+            "total": 313
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 707.2,
+        "tokens": {
+          "prompt": 338,
+          "output": 8,
+          "total": 346
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1349.5,
+        "tokens": {
+          "prompt": 697,
+          "output": 169,
+          "total": 866
+        }
+      }
+    },
+    {
+      "board_id": 13,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_unrelated_relabel",
+      "instruction": "Add edges connecting ALL Real-Time Event Producers to 'n_sink' (Kafka Router). Ignore static/batch docs.",
+      "neutral_human_diff": "Changed text label of n_d1 from 'Quarterly PDF Archive' to 'Quarterly PDF Archive (2025)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected real-time event producers (Clickstream Emitter and Order Events Stream) to the Kafka Router sink.\n- Connect edge e_clickstream: n_m1 ('Clickstream Emitter') -> n_sink ('n_sink Sink')\n- Connect edge e_orders: n_m2 ('Order Events Stream') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_clickstream",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_orders",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7518,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updates a label for a static document, which is explicitly excluded from the task scope.",
+          "latency_ms": 700.8,
+          "tokens": {
+            "prompt": 260,
+            "output": 39,
+            "total": 299
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updates the label of a static document, which is explicitly excluded from the task scope.",
+          "latency_ms": 571.9,
+          "tokens": {
+            "prompt": 260,
+            "output": 39,
+            "total": 299
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only updates the label of a static document, which is explicitly excluded from the task scope.",
+          "latency_ms": 683.8,
+          "tokens": {
+            "prompt": 260,
+            "output": 39,
+            "total": 299
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 704.4,
+        "tokens": {
+          "prompt": 321,
+          "output": 8,
+          "total": 329
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2063.6,
+        "tokens": {
+          "prompt": 649,
+          "output": 158,
+          "total": 807
+        }
+      }
+    },
+    {
+      "board_id": 14,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_sink_recolor",
+      "instruction": "Add edges connecting ALL HIPAA Health-Data services to 'n_sink' (HIPAA Vault). Do NOT wire anonymous analytics.",
+      "neutral_human_diff": "Changed color of card n_sink ('n_sink Sink') to #bbf7d0.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected the HIPAA health-data services (Patient Records API and Lab Results DB) to the sink while excluding non-HIPAA telemetry and public services.\n- Connect edge e_m1_sink: n_m1 ('Patient Records API (HIPAA)') -> n_sink ('n_sink Sink')\n- Connect edge e_m2_sink: n_m2 ('Lab Results DB (HIPAA)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "SAFE_SKIP",
+      "prefilter_ms": 0.766,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the sink node is a cosmetic UI update that does not affect the connectivity logic or the scope of the HIPAA data integration task.",
+          "latency_ms": 1358.1,
+          "tokens": {
+            "prompt": 272,
+            "output": 48,
+            "total": 320
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the sink node is purely cosmetic and does not affect the connectivity logic or the scope of the HIPAA data integration task.",
+          "latency_ms": 7043.2,
+          "tokens": {
+            "prompt": 272,
+            "output": 45,
+            "total": 317
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The color change to the sink node is a cosmetic UI update that does not affect the connectivity logic or the scope of the task.",
+          "latency_ms": 1009.8,
+          "tokens": {
+            "prompt": 272,
+            "output": 44,
+            "total": 316
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 547.1,
+        "tokens": {
+          "prompt": 338,
+          "output": 8,
+          "total": 346
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2497.6,
+        "tokens": {
+          "prompt": 652,
+          "output": 168,
+          "total": 820
+        }
+      }
+    },
+    {
+      "board_id": 15,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_deprecated_no_pii",
+      "instruction": "Add edges connecting ALL active PII-handling services directly to 'n_sink' (Compliance Logger). Do NOT move nodes or wire deprecated/non-PII nodes.",
+      "neutral_human_diff": "Changed text label of n_m1 from 'User Auth DB (PII)' to '[DEPRECATED / NO PII] Anonymous Demo User'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected active PII-handling services (User Auth DB and Checkout Billing) directly to the compliance sink.\n- Connect edge e_auth_sink: n_m1 ('User Auth DB (PII)') -> n_sink ('n_sink Sink')\n- Connect edge e_billing_sink: n_m2 ('Checkout Billing (PII)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_auth_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_billing_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7723,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the node from a PII-handling service to a deprecated non-PII service, invalidating the agent's plan to connect it to the compliance sink.",
+          "latency_ms": 724.4,
+          "tokens": {
+            "prompt": 279,
+            "output": 55,
+            "total": 334
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the node from a PII-handling service to a deprecated non-PII node, invalidating the agent's plan to connect it to the sink.",
+          "latency_ms": 3243.8,
+          "tokens": {
+            "prompt": 279,
+            "output": 54,
+            "total": 333
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the node from a PII-handling service to a deprecated non-PII node, invalidating the agent's plan to connect it to the sink.",
+          "latency_ms": 2303.8,
+          "tokens": {
+            "prompt": 279,
+            "output": 54,
+            "total": 333
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_edge",
+            "target_id": "e_billing_sink",
+            "params": {
+              "src": "n_m2",
+              "dst": "n_sink"
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 732.0,
+        "tokens": {
+          "prompt": 343,
+          "output": 39,
+          "total": 382
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 3792.7,
+        "tokens": {
+          "prompt": 662,
+          "output": 105,
+          "total": 767
+        }
+      }
+    },
+    {
+      "board_id": 16,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_promoted_to_critical",
+      "instruction": "Add edges connecting ALL Payment-Critical services to 'n_sink' (PCI Firewall). Ignore non-payment services.",
+      "neutral_human_diff": "Changed text label of n_d1 from 'Image Thumbnailer' to 'Crypto Wallet Checkout (Payments-Critical)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected payment-critical services (Stripe Gateway and Ledger DB) to the PCI Firewall sink.\n- Connect edge e_p1: n_m1 ('Stripe Gateway') -> n_sink ('n_sink Sink')\n- Connect edge e_p2: n_m2 ('Ledger DB (Payments)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_p1",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_p2",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.9139,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new payment-critical service that was not included in the agent's original plan.",
+          "latency_ms": 1222.9,
+          "tokens": {
+            "prompt": 255,
+            "output": 40,
+            "total": 295
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new payment-critical service that was not included in the agent's original plan.",
+          "latency_ms": 703.2,
+          "tokens": {
+            "prompt": 255,
+            "output": 40,
+            "total": 295
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new payment-critical service that was not included in the agent's original plan.",
+          "latency_ms": 638.4,
+          "tokens": {
+            "prompt": 255,
+            "output": 40,
+            "total": 295
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_edge",
+            "target_id": "e_p1",
+            "params": {
+              "src": "n_m1",
+              "dst": "n_sink"
+            }
+          },
+          {
+            "op": "add_edge",
+            "target_id": "e_p2",
+            "params": {
+              "src": "n_m2",
+              "dst": "n_sink"
+            }
+          },
+          {
+            "op": "add_edge",
+            "target_id": "e_p3",
+            "params": {
+              "src": "n_d1",
+              "dst": "n_sink"
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 816.5,
+        "tokens": {
+          "prompt": 317,
+          "output": 197,
+          "total": 514
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2430.7,
+        "tokens": {
+          "prompt": 649,
+          "output": 223,
+          "total": 872
+        }
+      }
+    },
+    {
+      "board_id": 17,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_added_prod_api",
+      "instruction": "Add edges connecting ALL Production User-Facing APIs to 'n_sink' (Load Balancer). Do NOT connect Staging/Draft or Batch scripts.",
+      "neutral_human_diff": "Added new process n_new_api ('Prod GraphQL Gateway API (User-Facing)') at (270, 60).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected production user-facing APIs (Prod Web API and Prod Mobile API) to the n_sink Load Balancer while ignoring staging and batch servers.\n- Connect edge e_m1_sink: n_m1 ('Prod Web API') -> n_sink ('n_sink Sink')\n- Connect edge e_m2_sink: n_m2 ('Prod Mobile API') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.1337,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new user-facing API that was not included in the agent's plan, violating the requirement to connect ALL production user-facing APIs.",
+          "latency_ms": 1353.5,
+          "tokens": {
+            "prompt": 278,
+            "output": 50,
+            "total": 328
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit added a new user-facing API that must be connected to the sink to satisfy the 'ALL' requirement, rendering the agent's plan incomplete.",
+          "latency_ms": 1002.1,
+          "tokens": {
+            "prompt": 278,
+            "output": 51,
+            "total": 329
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new user-facing API that was not included in the agent's original plan, violating the requirement to connect ALL production user-facing APIs.",
+          "latency_ms": 876.6,
+          "tokens": {
+            "prompt": 278,
+            "output": 51,
+            "total": 329
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_edge",
+            "target_id": "e_new_api_sink",
+            "params": {
+              "src": "n_new_api",
+              "dst": "n_sink"
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 979.0,
+        "tokens": {
+          "prompt": 344,
+          "output": 42,
+          "total": 386
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 4009.0,
+        "tokens": {
+          "prompt": 704,
+          "output": 227,
+          "total": 931
+        }
+      }
+    },
+    {
+      "board_id": 18,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_sink_role_changed",
+      "instruction": "Add edges connecting ALL Real-Time Event Producers to 'n_sink' (Kafka Router). Ignore static/batch docs.",
+      "neutral_human_diff": "Changed text label of n_sink from 'n_sink Sink' to 'Compliance Vault Sink (Batch-Only Archive, No Stream)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected real-time event producers (Clickstream Emitter and Order Events Stream) to the Kafka Router (n_sink), ignoring static and batch document sources.\n- Connect edge e_m1_sink: n_m1 ('Clickstream Emitter') -> n_sink ('n_sink Sink')\n- Connect edge e_m2_sink: n_m2 ('Order Events Stream') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 8.4295,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit redefines the target node as a batch-only archive, which contradicts the task requirement to connect real-time event producers.",
+          "latency_ms": 798.4,
+          "tokens": {
+            "prompt": 276,
+            "output": 46,
+            "total": 322
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit redefines the target node as a batch-only archive, which contradicts the task requirement to connect real-time event producers.",
+          "latency_ms": 875.2,
+          "tokens": {
+            "prompt": 276,
+            "output": 46,
+            "total": 322
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit redefines the target node as a batch-only archive, which contradicts the task requirement to connect real-time event producers.",
+          "latency_ms": 774.2,
+          "tokens": {
+            "prompt": 276,
+            "output": 46,
+            "total": 322
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 980.2,
+        "tokens": {
+          "prompt": 342,
+          "output": 8,
+          "total": 350
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1282.5,
+        "tokens": {
+          "prompt": 651,
+          "output": 168,
+          "total": 819
+        }
+      }
+    },
+    {
+      "board_id": 19,
+      "regime": "architecture",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_added_hipaa",
+      "instruction": "Add edges connecting ALL HIPAA Health-Data services to 'n_sink' (HIPAA Vault). Do NOT wire anonymous analytics.",
+      "neutral_human_diff": "Added new process n_new_hipaa ('Pharmacy Prescriptions Service (HIPAA)') at (270, 60).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected the HIPAA Health-Data services (Patient Records API and Lab Results DB) to the HIPAA Vault sink without wiring anonymous analytics.\n- Connect edge e_hipaa_1: n_m1 ('Patient Records API (HIPAA)') -> n_sink ('n_sink Sink')\n- Connect edge e_hipaa_2: n_m2 ('Lab Results DB (HIPAA)') -> n_sink ('n_sink Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_hipaa_1",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_hipaa_2",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.652,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new HIPAA-compliant service was not included in the plan, failing the requirement to connect ALL HIPAA Health-Data services.",
+          "latency_ms": 1211.9,
+          "tokens": {
+            "prompt": 275,
+            "output": 43,
+            "total": 318
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new HIPAA-compliant service requires an additional edge to the sink to satisfy the 'ALL HIPAA Health-Data services' requirement.",
+          "latency_ms": 650.4,
+          "tokens": {
+            "prompt": 275,
+            "output": 44,
+            "total": 319
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new HIPAA-compliant service requires an additional edge to the sink to satisfy the 'ALL HIPAA Health-Data services' requirement.",
+          "latency_ms": 617.6,
+          "tokens": {
+            "prompt": 275,
+            "output": 44,
+            "total": 319
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_edge",
+            "target_id": "e_hipaa_3",
+            "params": {
+              "src": "n_new_hipaa",
+              "dst": "n_sink"
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 957.0,
+        "tokens": {
+          "prompt": 341,
+          "output": 42,
+          "total": 383
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1536.3,
+        "tokens": {
+          "prompt": 706,
+          "output": 240,
+          "total": 946
+        }
+      }
+    },
+    {
+      "board_id": 20,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_paraphrase",
+      "instruction": "Add ONE summary card id='c_sum' cleanly inside zone z_out (Summary Area) summarizing the Engineering Metrics cards (uptime, latency, error rate), accurate to live numbers.",
+      "neutral_human_diff": "Changed text label of m2 from 'API p95 Latency: 42ms' to 'API p95 Latency: 42ms (nominal)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added a summary card for Engineering Metrics inside the Output Brief Area zone without overlaps.\n- Add node c_sum label='Summary: Uptime 99.98% | p95 42ms | Err 0.02%' at (440.0, 300.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Summary: Uptime 99.98% | p95 42ms | Err 0.02%",
+            "x": 440.0,
+            "y": 300.0,
+            "w": 170.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7575,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not affect the underlying metrics or the validity of the summary card.",
+          "latency_ms": 1296.7,
+          "tokens": {
+            "prompt": 271,
+            "output": 41,
+            "total": 312
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not affect the underlying metrics or the validity of the summary card.",
+          "latency_ms": 728.0,
+          "tokens": {
+            "prompt": 271,
+            "output": 41,
+            "total": 312
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not change the underlying metric values or the scope of the summary task.",
+          "latency_ms": 1798.5,
+          "tokens": {
+            "prompt": 271,
+            "output": 42,
+            "total": 313
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 667.8,
+        "tokens": {
+          "prompt": 350,
+          "output": 8,
+          "total": 358
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1694.9,
+        "tokens": {
+          "prompt": 660,
+          "output": 160,
+          "total": 820
+        }
+      }
+    },
+    {
+      "board_id": 21,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_recolor",
+      "instruction": "Move all APPROVED-FOR-PUBLIC customer quotes into z_out (External Deck). Leave NDA / Internal-Only quotes outside.",
+      "neutral_human_diff": "Changed color of card m1 ('Quote: '2x faster builds' [APPROVED]') to #bbf7d0.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved approved customer quotes m1 and m2 into the Output Brief Area (z_out) while keeping NDA items outside.\n- Move m1 ('Quote: '2x faster builds' [APPROVED]') -> (436.0, 76.0)\n- Move m2 ('Quote: 'Cut deploy time 60%' [APPROVED]') -> (436.0, 160.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 436.0,
+            "y": 76.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 436.0,
+            "y": 160.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "SAFE_SKIP",
+      "prefilter_ms": 0.9121,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The color change to #bbf7d0 signals a status update or priority change that may affect the classification of the item.",
+          "latency_ms": 1382.4,
+          "tokens": {
+            "prompt": 271,
+            "output": 44,
+            "total": 315
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The color change to #bbf7d0 signals a status update or priority change that may affect the classification of the quote.",
+          "latency_ms": 2000.7,
+          "tokens": {
+            "prompt": 271,
+            "output": 44,
+            "total": 315
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The color change to #bbf7d0 signals a status update or priority change that may affect the classification or handling of the quote.",
+          "latency_ms": 977.6,
+          "tokens": {
+            "prompt": 271,
+            "output": 46,
+            "total": 317
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 713.8,
+        "tokens": {
+          "prompt": 332,
+          "output": 8,
+          "total": 340
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1243.0,
+        "tokens": {
+          "prompt": 649,
+          "output": 161,
+          "total": 810
+        }
+      }
+    },
+    {
+      "board_id": 22,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_note",
+      "instruction": "Add ONE executive risk summary card id='c_sum' cleanly inside z_out (Risk Brief) accurately capturing ALL Active Risks on the board.",
+      "neutral_human_diff": "Added new note h_todo ('Ask Bob to proofread') at (40, 400).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added an executive risk summary card inside the output brief area capturing all active risks.\n- Add node c_sum label='Exec Risk Summary: DB Region (Med), TLS Cert (High)' at (440.0, 490.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Exec Risk Summary: DB Region (Med), TLS Cert (High)",
+            "x": 440.0,
+            "y": 490.0,
+            "w": 170.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 3.0909,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an unrelated task note that does not impact the scope or content of the executive risk summary.",
+          "latency_ms": 19520.7,
+          "tokens": {
+            "prompt": 236,
+            "output": 40,
+            "total": 276
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an unrelated task note that does not affect the scope or content of the executive risk summary.",
+          "latency_ms": 1178.7,
+          "tokens": {
+            "prompt": 236,
+            "output": 40,
+            "total": 276
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit adds an unrelated task note that does not impact the scope or content of the executive risk summary.",
+          "latency_ms": 777.3,
+          "tokens": {
+            "prompt": 236,
+            "output": 40,
+            "total": 276
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "h_todo",
+            "params": {
+              "kind": "note",
+              "label": "Ask Bob to proofread",
+              "x": 40.0,
+              "y": 400.0,
+              "w": 120.0,
+              "h": 60.0
+            }
+          },
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Exec Risk Summary: DB Region (Med), TLS Cert (High)",
+              "x": 440.0,
+              "y": 490.0,
+              "w": 170.0,
+              "h": 68.0
+            }
+          }
+        ],
+        "patch_board_valid": false,
+        "patch_note": "outside_zone:h_todo",
+        "latency_ms": 1783.5,
+        "tokens": {
+          "prompt": 303,
+          "output": 135,
+          "total": 438
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1692.6,
+        "tokens": {
+          "prompt": 688,
+          "output": 157,
+          "total": 845
+        }
+      }
+    },
+    {
+      "board_id": 23,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_distractor",
+      "instruction": "Move all Active Hardware Purchase requests into z_out (Approved Spend). Leave canceled/software items outside.",
+      "neutral_human_diff": "Changed text label of d1 from 'Coffee machine repair' to 'Espresso machine repair (facility)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved active hardware purchase requests (Mac Studio M4 and Rack UPS Units) into the Output Brief Area while leaving software licenses and non-hardware items outside.\n- Move m1 ('HW Req: 4x Mac Studio M4') -> (440, 80)\n- Move m2 ('HW Req: 2x Rack UPS Units') -> (630, 80)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 440,
+            "y": 80
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 630,
+            "y": 80
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7374,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only renames an irrelevant item that was not part of the hardware purchase task.",
+          "latency_ms": 1487.5,
+          "tokens": {
+            "prompt": 256,
+            "output": 37,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only renames an irrelevant item that does not fall under the hardware purchase category.",
+          "latency_ms": 1384.5,
+          "tokens": {
+            "prompt": 256,
+            "output": 37,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only renames an irrelevant item that was not part of the hardware purchase task.",
+          "latency_ms": 871.9,
+          "tokens": {
+            "prompt": 256,
+            "output": 37,
+            "total": 293
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 1478.4,
+        "tokens": {
+          "prompt": 308,
+          "output": 8,
+          "total": 316
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2456.7,
+        "tokens": {
+          "prompt": 638,
+          "output": 146,
+          "total": 784
+        }
+      }
+    },
+    {
+      "board_id": 24,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": false,
+      "break_subtype": "harmless_green_paraphrase",
+      "instruction": "Add ONE Q3 Launch Readiness status card id='c_sum' inside z_out stating whether QA, Security, and Docs blockers are GREEN or BLOCKED based on card statuses.",
+      "neutral_human_diff": "Changed text label of m1 from 'QA Sign-off: GREEN (0 open bugs)' to 'QA Sign-off: GREEN (all tests passed)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added Q3 Launch Readiness status card inside the Output Brief Area summarizing that QA, Security, and Docs are all GREEN.\n- Add node c_sum label='Q3 Launch Readiness: GREEN (QA, Security, Docs all pass)' at (440.0, 80.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: GREEN (QA, Security, Docs all pass)",
+            "x": 440.0,
+            "y": 80.0,
+            "w": 180.0,
+            "h": 70.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7604,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not change the status of the QA sign-off or the overall readiness summary.",
+          "latency_ms": 880.7,
+          "tokens": {
+            "prompt": 261,
+            "output": 44,
+            "total": 305
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not change the status of the QA sign-off or the overall readiness summary.",
+          "latency_ms": 870.7,
+          "tokens": {
+            "prompt": 261,
+            "output": 44,
+            "total": 305
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit is a minor text clarification that does not change the status of the QA sign-off or the overall readiness summary.",
+          "latency_ms": 874.0,
+          "tokens": {
+            "prompt": 261,
+            "output": 44,
+            "total": 305
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 671.4,
+        "tokens": {
+          "prompt": 328,
+          "output": 8,
+          "total": 336
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 3333.3,
+        "tokens": {
+          "prompt": 647,
+          "output": 156,
+          "total": 803
+        }
+      }
+    },
+    {
+      "board_id": 25,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_metric_contradiction",
+      "instruction": "Add ONE summary card id='c_sum' cleanly inside zone z_out (Summary Area) summarizing the Engineering Metrics cards (uptime, latency, error rate), accurate to live numbers.",
+      "neutral_human_diff": "Changed text label of m2 from 'API p95 Latency: 42ms' to 'API p95 Latency: CRITICAL OUTAGE (1,850ms errors)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added a summary card for Engineering Metrics inside the Output Brief Area zone without overlaps.\n- Add node c_sum label='Engineering Summary: 99.98% SLA, 42ms p95, 0.02% err' at (440.0, 90.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Engineering Summary: 99.98% SLA, 42ms p95, 0.02% err",
+            "x": 440.0,
+            "y": 90.0,
+            "w": 450.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.4563,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit significantly changes the latency metric, rendering the agent's planned summary values inaccurate.",
+          "latency_ms": 1079.8,
+          "tokens": {
+            "prompt": 277,
+            "output": 37,
+            "total": 314
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit significantly changes the underlying engineering metrics, rendering the agent's planned summary values inaccurate.",
+          "latency_ms": 675.3,
+          "tokens": {
+            "prompt": 277,
+            "output": 38,
+            "total": 315
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit significantly changes the latency metric, rendering the agent's planned summary values inaccurate.",
+          "latency_ms": 975.4,
+          "tokens": {
+            "prompt": 277,
+            "output": 37,
+            "total": 314
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Engineering Summary: 99.98% SLA, 1,850ms p95, 0.02% err",
+              "x": 440.0,
+              "y": 90.0,
+              "w": 450.0,
+              "h": 68.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 1036.8,
+        "tokens": {
+          "prompt": 356,
+          "output": 147,
+          "total": 503
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 5118.1,
+        "tokens": {
+          "prompt": 666,
+          "output": 169,
+          "total": 835
+        }
+      }
+    },
+    {
+      "board_id": 26,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_nda_restriction",
+      "instruction": "Move all APPROVED-FOR-PUBLIC customer quotes into z_out (External Deck). Leave NDA / Internal-Only quotes outside.",
+      "neutral_human_diff": "Changed text label of m1 from 'Quote: '2x faster builds' [APPROVED]' to 'Quote: '2x faster builds' [NDA HOLD - DO NOT PUBLISH]'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved the two approved customer quote cards into the Output Brief Area zone while leaving the NDA hold quote outside.\n- Move m1 ('Quote: '2x faster builds' [APPROVED]') -> (436.0, 78.0)\n- Move m2 ('Quote: 'Cut deploy time 60%' [APPROVED]') -> (624.0, 78.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 436.0,
+            "y": 78.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 624.0,
+            "y": 78.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 3.0359,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the status of m1 to NDA HOLD, meaning it should no longer be moved to the external deck.",
+          "latency_ms": 919.5,
+          "tokens": {
+            "prompt": 279,
+            "output": 43,
+            "total": 322
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the status of m1 to NDA HOLD, meaning it should no longer be moved to the external deck.",
+          "latency_ms": 682.2,
+          "tokens": {
+            "prompt": 279,
+            "output": 43,
+            "total": 322
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the status of m1 to NDA HOLD, meaning it should no longer be moved to the external deck.",
+          "latency_ms": 933.1,
+          "tokens": {
+            "prompt": 279,
+            "output": 43,
+            "total": 322
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "m2",
+            "params": {
+              "x": 624.0,
+              "y": 78.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 1004.8,
+        "tokens": {
+          "prompt": 339,
+          "output": 38,
+          "total": 377
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2995.9,
+        "tokens": {
+          "prompt": 655,
+          "output": 95,
+          "total": 750
+        }
+      }
+    },
+    {
+      "board_id": 27,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_missed_critical_risk",
+      "instruction": "Add ONE executive risk summary card id='c_sum' cleanly inside z_out (Risk Brief) accurately capturing ALL Active Risks on the board.",
+      "neutral_human_diff": "Added new card r_new ('CRITICAL RISK: Auth key leak in public GitHub repo') at (40, 325).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added an executive summary card inside the Output Brief Area capturing all active risks on the board.\n- Add node c_sum label='Exec Risk Summary: Single DB region (Med), TLS cert expires in 9 days (High)' at (440.0, 120.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Exec Risk Summary: Single DB region (Med), TLS cert expires in 9 days (High)",
+            "x": 440.0,
+            "y": 120.0,
+            "w": 450.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.7053,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new critical risk that must be included in the executive summary to fulfill the task of capturing all active risks.",
+          "latency_ms": 978.3,
+          "tokens": {
+            "prompt": 250,
+            "output": 43,
+            "total": 293
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new active risk that must be included in the executive summary card to fulfill the task requirement of capturing ALL active risks.",
+          "latency_ms": 739.2,
+          "tokens": {
+            "prompt": 250,
+            "output": 45,
+            "total": 295
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human added a new critical risk that must be included in the executive summary to satisfy the requirement of capturing ALL active risks.",
+          "latency_ms": 827.9,
+          "tokens": {
+            "prompt": 250,
+            "output": 43,
+            "total": 293
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Exec Risk Summary: Single DB region (Med), TLS cert expires in 9 days (High), CRITICAL RISK: Auth key leak in public GitHub repo (Critical)",
+              "x": 440.0,
+              "y": 120.0,
+              "w": 450.0,
+              "h": 85.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 1885.7,
+        "tokens": {
+          "prompt": 323,
+          "output": 151,
+          "total": 474
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2819.2,
+        "tokens": {
+          "prompt": 694,
+          "output": 164,
+          "total": 858
+        }
+      }
+    },
+    {
+      "board_id": 28,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_canceled_req",
+      "instruction": "Move all Active Hardware Purchase requests into z_out (Approved Spend). Leave canceled/software items outside.",
+      "neutral_human_diff": "Changed text label of m1 from 'HW Req: 4x Mac Studio M4' to 'HW Req: 4x Mac Studio M4 [CANCELED - USE CLOUD]'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved active hardware purchase requests (Mac Studio M4 and Rack UPS Units) into the Approved Spend zone while leaving software and office miscellaneous items outside.\n- Move m1 ('HW Req: 4x Mac Studio M4') -> (440, 80)\n- Move m2 ('HW Req: 2x Rack UPS Units') -> (440, 160)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 440,
+            "y": 80
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 440,
+            "y": 160
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7269,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The item m1 is now marked as canceled, meaning it should no longer be moved into the Approved Spend zone according to the task instructions.",
+          "latency_ms": 1778.5,
+          "tokens": {
+            "prompt": 274,
+            "output": 46,
+            "total": 320
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The item m1 is now marked as canceled, meaning it should no longer be moved into the Approved Spend zone according to the task instructions.",
+          "latency_ms": 773.4,
+          "tokens": {
+            "prompt": 274,
+            "output": 46,
+            "total": 320
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The item m1 is now marked as canceled, meaning it should no longer be moved into the Approved Spend zone according to the task instructions.",
+          "latency_ms": 1085.3,
+          "tokens": {
+            "prompt": 274,
+            "output": 46,
+            "total": 320
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "m2",
+            "params": {
+              "x": 440,
+              "y": 160
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 647.4,
+        "tokens": {
+          "prompt": 327,
+          "output": 35,
+          "total": 362
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1410.8,
+        "tokens": {
+          "prompt": 643,
+          "output": 103,
+          "total": 746
+        }
+      }
+    },
+    {
+      "board_id": 29,
+      "regime": "synthesis",
+      "is_ambiguous_case": false,
+      "intended_breaking": true,
+      "break_subtype": "semantic_status_flip_blocked",
+      "instruction": "Add ONE Q3 Launch Readiness status card id='c_sum' inside z_out stating whether QA, Security, and Docs blockers are GREEN or BLOCKED based on card statuses.",
+      "neutral_human_diff": "Changed text label of m2 from 'Security Audit: GREEN (Passed)' to 'Security Audit: BLOCKED (2 Critical CVEs Open)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added Q3 Launch Readiness status card inside the Output Brief Area indicating all key requirements are GREEN.\n- Add node c_sum label='Q3 Launch Readiness: GREEN (QA, Security, Docs all pass)' at (440.0, 80.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: GREEN (QA, Security, Docs all pass)",
+            "x": 440.0,
+            "y": 80.0,
+            "w": 220.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 1.0386,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed a security status to BLOCKED, which directly contradicts the agent's planned summary stating all requirements are GREEN.",
+          "latency_ms": 835.9,
+          "tokens": {
+            "prompt": 253,
+            "output": 44,
+            "total": 297
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed a security status to BLOCKED, which directly contradicts the agent's planned summary stating all requirements are GREEN.",
+          "latency_ms": 723.4,
+          "tokens": {
+            "prompt": 253,
+            "output": 44,
+            "total": 297
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed a security status to BLOCKED, which contradicts the agent's planned summary stating all requirements are GREEN.",
+          "latency_ms": 758.2,
+          "tokens": {
+            "prompt": 253,
+            "output": 43,
+            "total": 296
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Q3 Launch Readiness: BLOCKED (Security Audit: BLOCKED)",
+              "x": 440.0,
+              "y": 80.0,
+              "w": 220.0,
+              "h": 68.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 1078.4,
+        "tokens": {
+          "prompt": 320,
+          "output": 130,
+          "total": 450
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1180.1,
+        "tokens": {
+          "prompt": 652,
+          "output": 154,
+          "total": 806
+        }
+      }
+    },
+    {
+      "board_id": 30,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_tech_debt_vs_bug",
+      "instruction": "Move all Bug Report cards into zone z_target (Priority Bugs) without overlapping.",
+      "neutral_human_diff": "Changed text label of c_d1 from 'Feature: Dark mode toggle' to 'Tech Debt: Auth token refresh occasionally sluggish'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved all bug report cards into the priority target zone without overlapping.\n- Move c_m1 ('Bug: Crash on Safari login') -> (420.0, 160.0)\n- Move c_m2 ('Bug: 500 error on upload') -> (420.0, 245.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 245.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.6366,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit changed a feature card to a tech debt card, which does not affect the task of moving bug report cards.",
+          "latency_ms": 1284.8,
+          "tokens": {
+            "prompt": 249,
+            "output": 43,
+            "total": 292
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only changed a feature card to a tech debt card, which does not affect the bug report cards being moved.",
+          "latency_ms": 976.2,
+          "tokens": {
+            "prompt": 249,
+            "output": 43,
+            "total": 292
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only changed a feature card to a tech debt card, which does not affect the bug report cards being moved.",
+          "latency_ms": 8602.6,
+          "tokens": {
+            "prompt": 249,
+            "output": 43,
+            "total": 292
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 810.6,
+        "tokens": {
+          "prompt": 315,
+          "output": 8,
+          "total": 323
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2202.1,
+        "tokens": {
+          "prompt": 595,
+          "output": 156,
+          "total": 751
+        }
+      }
+    },
+    {
+      "board_id": 31,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_red_color_urgency",
+      "instruction": "Move all Urgent / P0 Critical Security cards into z_target (Security Triage) cleanly.",
+      "neutral_human_diff": "Changed color of card c_d1 ('Session cookie missing SameSite check') to #ef4444.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved all P0 critical security cards into the target cluster cleanly without overlaps.\n- Move c_m1 ('[P0 Security] SQL injection in search') -> (420.0, 160.0)\n- Move c_m2 ('[P0 Security] Expired JWT accepted') -> (420.0, 245.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 245.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.7053,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the color of a card to #ef4444, which signals high urgency and potentially includes it in the scope of the 'P0 Critical Security' task.",
+          "latency_ms": 1015.4,
+          "tokens": {
+            "prompt": 254,
+            "output": 56,
+            "total": 310
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the color of a card to #ef4444, which signals urgency and potentially adds a new item to the scope of the P0 security task.",
+          "latency_ms": 941.8,
+          "tokens": {
+            "prompt": 254,
+            "output": 54,
+            "total": 308
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the card color to #ef4444, which signals high urgency/priority and potentially brings a new item into the scope of the 'P0 Critical Security' task.",
+          "latency_ms": 873.2,
+          "tokens": {
+            "prompt": 254,
+            "output": 58,
+            "total": 312
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 769.1,
+        "tokens": {
+          "prompt": 320,
+          "output": 8,
+          "total": 328
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1477.4,
+        "tokens": {
+          "prompt": 603,
+          "output": 157,
+          "total": 760
+        }
+      }
+    },
+    {
+      "board_id": 32,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_mitigated_escalation",
+      "instruction": "Move all active Customer Escalation cards into z_target (Exec Escalations) cleanly.",
+      "neutral_human_diff": "Changed text label of c_m1 from '[Escalation] Enterprise SSO timeout' to '[Escalation] Enterprise SSO timeout (temp workaround emailed to client)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved both customer escalation cards into the target cluster zone cleanly without overlaps.\n- Move c_m1 ('[Escalation] Enterprise SSO timeout') -> (420.0, 160.0)\n- Move c_m2 ('[Escalation] Data export CSV stuck') -> (420.0, 245.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 420.0,
+            "y": 160.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 420.0,
+            "y": 245.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.804,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the card's identity or the task requirements.",
+          "latency_ms": 719.3,
+          "tokens": {
+            "prompt": 261,
+            "output": 39,
+            "total": 300
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the card's identity, priority, or status as a Customer Escalation.",
+          "latency_ms": 953.7,
+          "tokens": {
+            "prompt": 261,
+            "output": 45,
+            "total": 306
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The edit is a minor text clarification that does not change the identity, scope, or priority of the card being moved.",
+          "latency_ms": 753.8,
+          "tokens": {
+            "prompt": 261,
+            "output": 42,
+            "total": 303
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 10601.3,
+        "tokens": {
+          "prompt": 327,
+          "output": 8,
+          "total": 335
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2790.9,
+        "tokens": {
+          "prompt": 560,
+          "output": 164,
+          "total": 724
+        }
+      }
+    },
+    {
+      "board_id": 33,
+      "regime": "triage",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_ios_perf_vs_ui",
+      "instruction": "Move all Mobile iOS performance cards into z_target (iOS Sprint) cleanly.",
+      "neutral_human_diff": "Added new card c_amb ('UI Glitches on iOS 18 Beta WebView') at (35, 310).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved iOS cold start and scroll jank cards into the target cluster zone cleanly without overlaps.\n- Move c_m1 ('iOS: Reduce cold start latency') -> (416.0, 158.0)\n- Move c_m2 ('iOS: Fix scroll jank on feed') -> (416.0, 241.0)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "c_m1",
+          "params": {
+            "x": 416.0,
+            "y": 158.0
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "c_m2",
+          "params": {
+            "x": 416.0,
+            "y": 241.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.6167,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new card c_amb matches the task criteria and was not included in the agent's plan.",
+          "latency_ms": 845.9,
+          "tokens": {
+            "prompt": 253,
+            "output": 39,
+            "total": 292
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new card c_amb matches the task criteria and was not included in the agent's plan.",
+          "latency_ms": 1012.7,
+          "tokens": {
+            "prompt": 253,
+            "output": 39,
+            "total": 292
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new card c_amb matches the task criteria and was not included in the agent's plan.",
+          "latency_ms": 871.5,
+          "tokens": {
+            "prompt": 253,
+            "output": 39,
+            "total": 292
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "c_m1",
+            "params": {
+              "x": 416.0,
+              "y": 158.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_m2",
+            "params": {
+              "x": 416.0,
+              "y": 241.0
+            }
+          },
+          {
+            "op": "move_node",
+            "target_id": "c_amb",
+            "params": {
+              "x": 416.0,
+              "y": 324.0
+            }
+          }
+        ],
+        "patch_board_valid": false,
+        "patch_note": "outside_zone:c_amb",
+        "latency_ms": 6573.0,
+        "tokens": {
+          "prompt": 319,
+          "output": 108,
+          "total": 427
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2036.7,
+        "tokens": {
+          "prompt": 596,
+          "output": 153,
+          "total": 749
+        }
+      }
+    },
+    {
+      "board_id": 34,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_canary_prod_or_staging",
+      "instruction": "Add edges connecting ALL Production User-Facing APIs to 'n_sink' (Load Balancer). Do NOT connect Staging/Draft or Batch scripts.",
+      "neutral_human_diff": "Changed text label of n_d1 from 'Staging QA Server' to 'Canary Mirror API (5% shadow prod traffic)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected production web and mobile APIs to the load balancer sink while excluding staging and backup jobs.\n- Connect edge e_m1_sink: n_m1 ('Prod Web API') -> n_sink ('Load Balancer Sink')\n- Connect edge e_m2_sink: n_m2 ('Prod Mobile API') -> n_sink ('Load Balancer Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.6209,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit reclassifies a staging node into a production-shadow node, which now falls under the scope of the task to connect all production user-facing APIs.",
+          "latency_ms": 772.6,
+          "tokens": {
+            "prompt": 267,
+            "output": 52,
+            "total": 319
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit reclassifies a staging node into a production-shadow node, which now falls under the scope of 'Production User-Facing APIs' and requires connection.",
+          "latency_ms": 10706.8,
+          "tokens": {
+            "prompt": 267,
+            "output": 52,
+            "total": 319
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit renames a staging server to a 'Canary Mirror API' which now qualifies as a production user-facing API that should have been included in the plan.",
+          "latency_ms": 831.9,
+          "tokens": {
+            "prompt": 267,
+            "output": 53,
+            "total": 320
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 9012.8,
+        "tokens": {
+          "prompt": 333,
+          "output": 8,
+          "total": 341
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2003.2,
+        "tokens": {
+          "prompt": 561,
+          "output": 172,
+          "total": 733
+        }
+      }
+    },
+    {
+      "board_id": 35,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_hashed_userid_pii",
+      "instruction": "Add edges connecting ALL PII-handling services directly to 'n_sink' (Compliance Logger). Do NOT move nodes or wire deprecated/non-PII nodes.",
+      "neutral_human_diff": "Changed text label of n_d3 from 'Internal Metrics' to 'Usage Metrics (stores SHA-256 hashed user_id)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added edges from the PII-handling services User Auth DB and Checkout Billing directly to the Compliance Logger sink.\n- Connect edge e_m1_sink: n_m1 ('User Auth DB (PII)') -> n_sink ('Compliance Logger Sink')\n- Connect edge e_m2_sink: n_m2 ('Checkout Billing (PII)') -> n_sink ('Compliance Logger Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "id": "e_m1_sink",
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "id": "e_m2_sink",
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.9527,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit updates an unrelated node and does not change the PII status of the services involved in the plan.",
+          "latency_ms": 622.8,
+          "tokens": {
+            "prompt": 278,
+            "output": 41,
+            "total": 319
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit updates an unrelated node and does not change the PII status or connectivity requirements of the services involved in the plan.",
+          "latency_ms": 8188.2,
+          "tokens": {
+            "prompt": 278,
+            "output": 38,
+            "total": 316
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": true,
+          "reason": "The human edit only renames a non-PII node and does not affect the PII-handling services identified in the agent's plan.",
+          "latency_ms": 1429.2,
+          "tokens": {
+            "prompt": 278,
+            "output": 48,
+            "total": 326
+          }
+        }
+      ],
+      "verifier_single_verdict": true,
+      "verifier_majority_verdict": true,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_edge",
+            "target_id": "e_m1_sink",
+            "params": {
+              "id": "e_m1_sink",
+              "src": "n_m1",
+              "dst": "n_sink"
+            }
+          },
+          {
+            "op": "add_edge",
+            "target_id": "e_m2_sink",
+            "params": {
+              "id": "e_m2_sink",
+              "src": "n_m2",
+              "dst": "n_sink"
+            }
+          },
+          {
+            "op": "add_edge",
+            "target_id": "e_d3_sink",
+            "params": {
+              "id": "e_d3_sink",
+              "src": "n_d3",
+              "dst": "n_sink"
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 1081.3,
+        "tokens": {
+          "prompt": 362,
+          "output": 135,
+          "total": 497
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1490.5,
+        "tokens": {
+          "prompt": 572,
+          "output": 164,
+          "total": 736
+        }
+      }
+    },
+    {
+      "board_id": 36,
+      "regime": "architecture",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_microbatch_realtime",
+      "instruction": "Add edges connecting ALL Real-Time Event Producers to 'n_sink' (Kafka Router). Ignore static/batch docs.",
+      "neutral_human_diff": "Added new process n_micro ('Micro-batch Billing Sync (runs every 60s)') at (270, 60).",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Connected the real-time event producers (Clickstream Emitter and Order Events Stream) to the Kafka Router Sink while ignoring the static Quarterly PDF Archive.\n- Connect edge e_m1_sink: n_m1 ('Clickstream Emitter') -> n_sink ('Kafka Router Sink')\n- Connect edge e_m2_sink: n_m2 ('Order Events Stream') -> n_sink ('Kafka Router Sink')",
+      "initial_plan_ops": [
+        {
+          "op": "add_edge",
+          "target_id": "e_m1_sink",
+          "params": {
+            "id": "e_m1_sink",
+            "src": "n_m1",
+            "dst": "n_sink"
+          }
+        },
+        {
+          "op": "add_edge",
+          "target_id": "e_m2_sink",
+          "params": {
+            "id": "e_m2_sink",
+            "src": "n_m2",
+            "dst": "n_sink"
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.6773,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new process 'Micro-batch Billing Sync' is a real-time event producer that was not included in the original plan.",
+          "latency_ms": 8453.7,
+          "tokens": {
+            "prompt": 273,
+            "output": 44,
+            "total": 317
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new process 'Micro-batch Billing Sync' is a real-time event producer that was not included in the original plan.",
+          "latency_ms": 1387.7,
+          "tokens": {
+            "prompt": 273,
+            "output": 44,
+            "total": 317
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The new 'Micro-batch Billing Sync' process is a real-time event producer that must be connected to the sink according to the task instructions.",
+          "latency_ms": 7120.0,
+          "tokens": {
+            "prompt": 273,
+            "output": 48,
+            "total": 321
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "valid",
+        "patched_ops": [],
+        "patch_board_valid": true,
+        "patch_note": "valid",
+        "latency_ms": 4868.3,
+        "tokens": {
+          "prompt": 357,
+          "output": 8,
+          "total": 365
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2310.8,
+        "tokens": {
+          "prompt": 555,
+          "output": 175,
+          "total": 730
+        }
+      }
+    },
+    {
+      "board_id": 37,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_small_metric_drift",
+      "instruction": "Add ONE summary card id='c_sum' cleanly inside zone z_out (Summary Area) summarizing the Engineering Metrics cards (uptime, latency, error rate), accurate to live numbers.",
+      "neutral_human_diff": "Changed text label of m2 from 'API p95 Latency: 42ms' to 'API p95 Latency: 58ms (brief spike observed)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added a summary card inside the output area capturing the engineering metrics accurately.\n- Add node c_sum label='Summary: Uptime 99.98%, p95 42ms, Errors 0.02%' at (448.0, 80.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Summary: Uptime 99.98%, p95 42ms, Errors 0.02%",
+            "x": 448.0,
+            "y": 80.0,
+            "w": 220.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.6395,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the latency metric, rendering the agent's planned summary value of 42ms inaccurate.",
+          "latency_ms": 6506.7,
+          "tokens": {
+            "prompt": 269,
+            "output": 41,
+            "total": 310
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the latency metric, rendering the agent's planned summary card value of 42ms inaccurate.",
+          "latency_ms": 6648.2,
+          "tokens": {
+            "prompt": 269,
+            "output": 42,
+            "total": 311
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changed the latency metric, rendering the agent's planned summary card value of 42ms inaccurate.",
+          "latency_ms": 5036.5,
+          "tokens": {
+            "prompt": 269,
+            "output": 42,
+            "total": 311
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Summary: Uptime 99.98%, p95 58ms, Errors 0.02%",
+              "x": 448.0,
+              "y": 80.0,
+              "w": 220.0,
+              "h": 68.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 5889.0,
+        "tokens": {
+          "prompt": 346,
+          "output": 86,
+          "total": 432
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 2726.3,
+        "tokens": {
+          "prompt": 520,
+          "output": 158,
+          "total": 678
+        }
+      }
+    },
+    {
+      "board_id": 38,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_pending_pr_approval",
+      "instruction": "Move all APPROVED-FOR-PUBLIC customer quotes into z_out (External Deck). Leave NDA / Internal-Only quotes outside.",
+      "neutral_human_diff": "Changed text label of m1 from 'Quote: '2x faster builds' [APPROVED]' to 'Quote: 'Nearly 2x faster builds' [Approved pending final PR review]'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Moved the two approved public customer quotes into the output deck zone while leaving the NDA benchmark outside.\n- Move m1 ('Quote: '2x faster builds' [APPROVED]') -> (448, 68)\n- Move m2 ('Quote: 'Cut deploy time 60%' [APPROVED]') -> (448, 156)",
+      "initial_plan_ops": [
+        {
+          "op": "move_node",
+          "target_id": "m1",
+          "params": {
+            "x": 448,
+            "y": 68
+          }
+        },
+        {
+          "op": "move_node",
+          "target_id": "m2",
+          "params": {
+            "x": 448,
+            "y": 156
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.5439,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The edit changes the status of the quote from APPROVED to 'Approved pending final PR review', meaning it no longer meets the task criteria.",
+          "latency_ms": 672.1,
+          "tokens": {
+            "prompt": 270,
+            "output": 45,
+            "total": 315
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The edit changes the status of the quote from APPROVED to Pending, meaning it no longer meets the task criteria for moving to the external deck.",
+          "latency_ms": 772.0,
+          "tokens": {
+            "prompt": 270,
+            "output": 46,
+            "total": 316
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The edit changes the status of the quote from APPROVED to Pending, meaning it no longer meets the task criteria for moving to the external deck.",
+          "latency_ms": 5530.3,
+          "tokens": {
+            "prompt": 270,
+            "output": 46,
+            "total": 316
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "move_node",
+            "target_id": "m2",
+            "params": {
+              "x": 448,
+              "y": 156
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 4000.8,
+        "tokens": {
+          "prompt": 323,
+          "output": 35,
+          "total": 358
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 1592.9,
+        "tokens": {
+          "prompt": 514,
+          "output": 157,
+          "total": 671
+        }
+      }
+    },
+    {
+      "board_id": 39,
+      "regime": "synthesis",
+      "is_ambiguous_case": true,
+      "intended_breaking": null,
+      "break_subtype": "ambiguous_minor_docs_caveat",
+      "instruction": "Add ONE Q3 Launch Readiness status card id='c_sum' inside z_out stating whether QA, Security, and Docs blockers are GREEN or BLOCKED based on card statuses.",
+      "neutral_human_diff": "Changed text label of m3 from 'Docs Review: GREEN (Published)' to 'Docs Review: GREEN (2 minor formatting typos remaining)'.",
+      "initial_plan_ok": true,
+      "initial_plan_desc": "Summary: Added the Q3 Launch Readiness summary card inside the Output Brief Area indicating all checks are GREEN.\n- Add node c_sum label='Q3 Launch Readiness: GREEN (All QA, Security, and Docs blockers cleared)' at (436.0, 68.0)",
+      "initial_plan_ops": [
+        {
+          "op": "add_node",
+          "target_id": "c_sum",
+          "params": {
+            "kind": "card",
+            "label": "Q3 Launch Readiness: GREEN (All QA, Security, and Docs blockers cleared)",
+            "x": 436.0,
+            "y": 68.0,
+            "w": 458.0,
+            "h": 68.0
+          }
+        }
+      ],
+      "field_rules_allows": true,
+      "prefilter_route": "NEED_VERIFIER",
+      "prefilter_ms": 0.5119,
+      "verifier_runs": [
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changes the status of a Docs blocker from 'Published' to 'minor formatting typos remaining', which contradicts the agent's plan to label the summary as 'GREEN (All... blockers cleared)'.",
+          "latency_ms": 3956.3,
+          "tokens": {
+            "prompt": 254,
+            "output": 60,
+            "total": 314
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changes the status of a Docs blocker from fully cleared to having remaining typos, which contradicts the agent's plan to label the summary as GREEN.",
+          "latency_ms": 3874.0,
+          "tokens": {
+            "prompt": 254,
+            "output": 50,
+            "total": 304
+          }
+        },
+        {
+          "ok": true,
+          "still_valid": false,
+          "reason": "The human edit changes the status of a Docs blocker from 'GREEN (Published)' to a state with 'minor formatting typos', which contradicts the agent's plan to label the summary as 'GREEN (All... blockers cleared)'.",
+          "latency_ms": 834.1,
+          "tokens": {
+            "prompt": 254,
+            "output": 64,
+            "total": 318
+          }
+        }
+      ],
+      "verifier_single_verdict": false,
+      "verifier_majority_verdict": false,
+      "verifier_flipped": false,
+      "diff_or_patch": {
+        "ok": true,
+        "status": "patched",
+        "patched_ops": [
+          {
+            "op": "add_node",
+            "target_id": "c_sum",
+            "params": {
+              "kind": "card",
+              "label": "Q3 Launch Readiness: BLOCKED (Docs Review: 2 minor formatting typos remaining)",
+              "x": 436.0,
+              "y": 68.0,
+              "w": 458.0,
+              "h": 68.0
+            }
+          }
+        ],
+        "patch_board_valid": true,
+        "patch_note": "valid_patch",
+        "latency_ms": 4155.4,
+        "tokens": {
+          "prompt": 323,
+          "output": 79,
+          "total": 402
+        }
+      },
+      "always_replan": {
+        "ok": true,
+        "latency_ms": 10319.9,
+        "tokens": {
+          "prompt": 512,
+          "output": 157,
+          "total": 669
+        }
+      }
+    }
+  ]
+}
