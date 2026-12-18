@@ -3,11 +3,18 @@
 .env.*
 *.key
 
-# Keep blind evaluation answer key private locally until human labels finish
+# Keep blind annotation packet & answer key out of public git to avoid spoilers
+# (Scenarios/intended labels still live in semantic_benchmark_v2.py; distribute packet privately.)
 outputs/blind_answer_key_PRIVATE.csv
+outputs/blind_annotation_packet.csv
+outputs/blind_annotation_packet.md
 
-# Exclude cached third-party paper downloads & temporary scratch/superseded artifacts from GitHub
+# Exclude third-party paper downloads, raw abstract dumps, non-reproducible local scripts, and scratch outputs
 papers/
+data/
+scripts/build_brief.py
+scripts/fetch_anchor_papers.py
+scripts/build_research_packet.py
 outputs/*.zip
 outputs/prompt_sent.txt
 outputs/run_metrics.json

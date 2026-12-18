@@ -1,3 +1,5 @@
+> **SUPERSEDED (Historical Artifact Only):** This earlier pilot report contains a mislabeled `Always-Replan` row (`56.7%` was Always-Replan's pass rate mistakenly placed in the `False Aborts %` column), and its structural-check comparisons do **not** reflect semantic staleness. Do not cite its availability framing or numbers. See [outputs/semantic_benchmark_v2_preview.md](semantic_benchmark_v2_preview.md) and [paper/manuscript.md](../paper/manuscript.md) for the current pilot evaluation.
+
 # Real-LLM 30-Board Stability & Post-Edit Label Pilot (`gemini-3.5-flash-lite`)
 
 - **API calls:** 180 real calls (`30 × 5` unchanged + `30` edited Always-Replan), `133529` total tokens (`10` unchanged HTTP/network errors, `4` replan network errors)
